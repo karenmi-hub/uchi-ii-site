@@ -17,6 +17,9 @@ Copyright (c) Microsoft Corporation.
 **Microsoft, AI Agents for Beginners** — https://github.com/microsoft/ai-agents-for-beginners
 Copyright (c) Microsoft Corporation.
 
+**Microsoft, AI for Beginners** — https://github.com/microsoft/AI-For-Beginners
+Copyright (c) Microsoft Corporation.
+
 **Microsoft, Data Science for Beginners** — https://github.com/microsoft/Data-Science-For-Beginners
 Copyright (c) Microsoft Corporation.
 
@@ -48,6 +51,10 @@ Copyright (c) 2022 DAIR.AI.
 мы указываем её добровольно.
 
 ## Apache License 2.0
+
+**Hugging Face, Agents Course** — https://github.com/huggingface/agents-course
+**Hugging Face, MCP Course** — https://github.com/huggingface/mcp-course
+Используются с указанием авторства и лицензии. Перед публикацией переведённых материалов сверяем файл LICENSE в репозитории каждого курса.
 
 **Hugging Face, LLM Course** — https://github.com/huggingface/course
 Copyright The HuggingFace Team.
@@ -119,3 +126,8 @@ DeepSeek, Qwen, Gemini и Claude — товарные знаки их владе
 используются только чтобы обозначить сервис в учебных материалах; «Учи ИИ» с этими
 компаниями не связан и не выдаёт себя за них. Если владелец знака попросит убрать
 логотип — заменим его названием.
+
+## Только ссылка (материал не копируем)
+
+**Anthropic Academy** — https://anthropic.skilljar.com/ — открытой лицензии не найдено.
+**MIT OpenCourseWare** — https://ocw.mit.edu/terms — CC BY-NC-SA 4.0, коммерческое использование запрещено.

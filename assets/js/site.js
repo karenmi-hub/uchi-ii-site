@@ -20,11 +20,10 @@
   // Меню: группы с выпадающими панелями. pages — на каких страницах группа подсвечена.
   // i — иконка (символ), d — пояснение одной строкой.
   var NAV = [
-    { t: 'Обучение', pages: ['trial', 'courses', 'program', 'ml', 'pay'], items: [
-      { href: 'trial.html',          i: '✦', t: 'Пробный курс',        d: 'Бесплатно · 5 уроков по 5 минут', tag: 'бесплатно' },
+    { t: 'Обучение', pages: ['courses', 'program', 'pay'], items: [
+      { href: 'program.html#agent',  i: '✦', t: 'Агент за 6 недель',   d: 'Программа: результат каждую неделю', tag: 'новое' },
       { href: 'courses.html#ai',     i: '◎', t: 'Курсы по нейросетям', d: 'DeepSeek, Qwen, Gemini, Claude' },
       { href: 'courses.html#use',    i: '▲', t: 'ИИ в вашей работе',   d: 'Большой курс с разбором работ' },
-      { href: 'ml.html',             i: '{}', t: 'ML для продвинутых', d: 'Модели, датасеты, дообучение', tag: 'бесплатно' },
       { href: 'program.html',        i: '≡', t: 'Программа занятий',   d: 'Что внутри каждого курса' }
     ] },
     { t: 'Инструменты', pages: ['tools', 'career', 'index#start'], items: [
@@ -43,11 +42,10 @@
 
   var FOOTER = [
     { h: 'Учиться', links: [
-      ['trial.html', 'Пробный курс — бесплатно'],
+      ['program.html#agent', 'Агент за 6 недель'],
       ['courses.html#use', 'Пользоваться ИИ в работе'],
       ['courses.html#career', 'Профессия, связанная с ИИ'],
       ['career.html', 'Подобрать профессию'],
-      ['ml.html', 'ML для продвинутых — бесплатно'],
       ['index.html#start', 'Навигатор: что ИИ делает с профессией'],
       ['program.html', 'Программа занятий'],
       ['tools.html', 'Тренажёр: DeepSeek, Qwen, Gemini, Claude'],
@@ -296,7 +294,7 @@
       '<footer class="site-footer"><div class="container">' +
         '<div class="cols">' +
           '<div><a class="logo" href="index.html">' + logo() + BRAND + '</a>' +
-            '<p class="about">Показываем, что ИИ делает с вашей профессией, по открытым данным — и даём бесплатный план, как этим воспользоваться.</p>' +
+            '<p class="about">Показываем, что ИИ делает с вашей профессией, по открытым данным — и собираем маршрут, как этим воспользоваться.</p>' +
             (tg ? '<p style="margin-top:14px"><a href="' + tg + '" target="_blank" rel="noopener">→ Бот в Telegram</a></p>' : '') +
           '</div>' + cols +
         '</div>' +
@@ -494,7 +492,7 @@
     { v: 'idea',      t: 'Предложение' }
   ];
   var QUICK_FAQ = [
-    ['Это правда бесплатно?', 'Да. Навигатор и все четыре занятия бесплатны без ограничений. Платно только разбор ваших работ — 2 490 ₽ за 31 день, первые 7 дней бесплатно.'],
+    ['Что платно и сколько стоит?', 'Курс «ИИ в вашей работе» — 2 490 ₽ за 31 день: нейросети на практике и разбор каждой вашей работы. Курс по одной нейросети — 990 ₽ разово. Пакет материалов — 1 490 ₽.'],
     ['Спишутся ли деньги автоматически?', 'Нет. Автопродления нет вообще. За два дня до конца доступа бот пришлёт ссылку, и вы решите сами.'],
     ['Моей профессии нет в списке', 'Напишите её в поиске навигатора и оставьте контакт — добавим и напишем. Четыре занятия «усиления» подходят почти любой офисной работе.'],
     ['Как вернуть деньги?', 'В любой момент, пропорционально неиспользованным дням. Выберите «Оплата, возврат» во вкладке «Написать» — ответим в срок по оферте, до 10 дней.'],
@@ -808,41 +806,6 @@
     if (API) me().then(paintAccount);
   }
 
-  /* Карточка-напоминание о пробном курсе: появляется после первого экрана.
-     Закрыли — не показываем неделю. Начали курс — предлагаем продолжить. Прошли — не показываем. */
-  function initNudge() {
-    if (/^(trial|ml|pay|account|success|fail|404)$/.test(PAGE) || root.classList.contains('in-tg')) return;
-    // закрыли — прячем только до конца визита: при следующем заходе карточка снова на месте
-    try { if (sessionStorage.getItem('uii-nudge-off')) return; } catch (e) {}
-    var tr = store('uii-trial') || {};
-    var done = tr.done || {};
-    var started = Object.keys(done).length > 0;
-    var el = doc.createElement('aside');
-    el.className = 'nudge'; el.setAttribute('aria-label', 'Пробный курс');
-    // пробный пройден — предлагаем следующий шаг: курсы по конкретным нейросетям
-    if (done[6] || PAGE === 'tools') el.innerHTML = '<button class="nudge-x" type="button" aria-label="Закрыть">×</button>' +
-      '<span class="nudge-kicker">' + (done[6] ? 'Пробный курс пройден ✓' : 'Курсы по нейросетям · от 990 ₽') + '</span>' +
-      '<b><span class="nl">Дальше — курсы по DeepSeek, Qwen, Gemini и Claude</span><span class="ns">Курсы по нейросетям</span></b>' +
-      '<span class="ai-logos nl">' + ['deepseek', 'qwen', 'gemini', 'claude'].map(function (t) {
-        return '<img src="assets/img/ai/' + t + '.svg" alt="" width="22" height="22">'; }).join('') + '</span>' +
-      '<a class="btn sm" href="courses.html#ai"><span class="nl">Выбрать нейросеть</span><span class="ns">Смотреть</span> →</a>';
-    else el.innerHTML = '<button class="nudge-x" type="button" aria-label="Закрыть">×</button>' +
-      '<span class="nudge-kicker">' + (started ? 'Вы остановились на уроке ' + (tr.cur || 1) : 'Бесплатно · 5 уроков по 5 минут') + '</span>' +
-      '<b><span class="nl">' + (started ? 'Продолжим пробный курс?' : 'Пробный курс «Первые шаги с ИИ»') + '</span>' +
-        '<span class="ns">' + (started ? 'Продолжить курс' : 'Пробный курс бесплатно') + '</span></b>' +
-      '<a class="btn sm" href="trial.html"><span class="nl">' + (started ? 'Продолжить' : 'Начать бесплатно') + '</span><span class="ns">' +
-        (started ? 'Дальше' : 'Начать') + '</span> →</a>';
-    body.appendChild(el);
-    $('.nudge-x', el).addEventListener('click', function () { el.classList.remove('show'); try { sessionStorage.setItem('uii-nudge-off', '1'); } catch (e) {} setTimeout(function () { el.remove(); }, 400); });
-    var scene = $('[data-scene]');
-    function check() {
-      var limit = scene ? Math.min(420, scene.offsetHeight * .45) : 300;
-      el.classList.toggle('show', window.scrollY > limit);
-    }
-    window.addEventListener('scroll', check, { passive: true });
-    check();
-  }
-
   /* Курсы по нейросетям: карточки с логотипами везде, где предлагаем курс.
      Берутся из courses.json (ветка ai) — цена и названия правятся в одном месте. */
   function aiCard(c) {
@@ -865,8 +828,69 @@
     }).catch(function () {});
   }
 
-  /* Первый экран: демо-окно чата печатает ответ, потом начинает заново */
+  /* Первый экран: демо-окно по шагам — маршрут → задание → разбор → итог.
+     Сцены сменяются сами, пункты списка слева подсвечиваются вместе с ними,
+     по шагу в окне можно щёлкнуть. Пока окно не на экране — стоит на паузе. */
+  function initHeroStory() {
+    var st = $('[data-hero-story]');
+    if (!st) return false;
+    var scenes = $$('.hd-scene', st), steps = $$('.hd-step', st), points = $$('[data-hero-points] li');
+    $$('[data-type]', st).forEach(function (el) { el.setAttribute('data-full', el.textContent); });
+    var cur = 0, gen = 0, timer = null, visible = true;
+
+    function type(el, g, done) {
+      var text = el.getAttribute('data-full') || '', speed = +el.getAttribute('data-speed') || 22, i = 0;
+      el.classList.add('typing');
+      (function tick() {
+        if (g !== gen) { el.classList.remove('typing'); return; }
+        el.textContent = text.slice(0, ++i);
+        if (i < text.length) setTimeout(tick, text.charAt(i - 1) === '\n' ? 280 : speed);
+        else { el.classList.remove('typing'); if (done) done(); }
+      })();
+    }
+
+    function show(i, auto) {
+      var g = ++gen;
+      clearTimeout(timer);
+      cur = i;
+      scenes.forEach(function (s, k) { s.classList.toggle('on', k === i); });
+      steps.forEach(function (s, k) { s.classList.toggle('on', k === i); s.classList.toggle('done', k < i); });
+      points.forEach(function (p, k) { p.classList.toggle('on', k === i); });
+      if (reduceMotion) return;
+      var sc = scenes[i], dur = +sc.getAttribute('data-dur') || 6000;
+      st.style.setProperty('--dur', dur + 'ms');
+      var typed = $$('[data-type]', sc);
+      typed.forEach(function (el) { el.textContent = ''; });
+      (function next(k) {
+        if (k >= typed.length || g !== gen) return;
+        setTimeout(function () { if (g === gen) type(typed[k], g, function () { next(k + 1); }); },
+          +typed[k].getAttribute('data-wait') || 350);
+      })(0);
+      if (auto !== false) timer = setTimeout(function () {
+        if (g !== gen) return;
+        if (visible && !doc.hidden) show((cur + 1) % scenes.length);
+        else timer = null;            // продолжим, когда окно снова станет видно
+      }, dur);
+    }
+
+    steps.forEach(function (s) {
+      s.addEventListener('click', function () { show(+s.getAttribute('data-go')); });
+    });
+
+    if (reduceMotion) { show(0); return true; }   // без анимации: сцены переключаются только щелчком
+    st.classList.add('run');
+    function resume() { if (!timer && visible && !doc.hidden) show((cur + 1) % scenes.length); }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; resume(); }).observe(st);
+    }
+    doc.addEventListener('visibilitychange', resume);
+    show(0);
+    return true;
+  }
+
+  /* Старое демо-окно чата (если на странице нет пошагового): печатает ответ по кругу */
   function initHeroDemo() {
+    if (initHeroStory()) return;
     var el = $('.hd-type');
     if (!el) return;
     var text = el.getAttribute('data-text') || '';
@@ -936,7 +960,6 @@
   initAccount();
   initReviews();
   initStory();
-  initNudge();
   renderFooter();
   doodles();
   initScenes();

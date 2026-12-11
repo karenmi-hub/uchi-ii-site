@@ -29,23 +29,17 @@
 
   function card(c) {
     var status = owned(c.id) ? '<span class="status own">Куплен</span>'
-      : c.status === 'free' ? '<span class="status own">Бесплатно</span>'
       : c.status === 'open' ? '<span class="status">Можно начать</span>'
       : '<span class="status soon">Скоро</span>';
     var list = (c.includes || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
-    var price = c.status === 'free'
-      ? '<div class="price"><b>0 ₽</b><span>' + esc(c.priceNote || '') + '</span></div>'
-      : c.price
+    var price = c.price
       ? '<div class="price"><b>' + rub(c.price) + '</b><span>' + esc(c.priceNote || '') + '</span></div>'
       : '<div class="price"><span>' + esc(c.priceNote || '') + '</span></div>';
     var actions;
-    if (c.status === 'free') {
-      actions = '<a class="btn" href="' + esc(c.link || 'trial.html') + '">Начать бесплатно</a>';
-    } else if (owned(c.id)) {
+    if (owned(c.id)) {
       actions = '<a class="btn" href="account.html">Открыть в кабинете</a>';
     } else if (c.status === 'open') {
-      actions = '<button class="btn" type="button" data-buy="' + esc(c.id) + '">Купить за ' + rub(c.price) + '</button>' +
-        (c.bot === 'sub' ? '<a class="btn ghost" href="#" data-bot="pay">7 дней бесплатно в боте</a>' : '');
+      actions = '<button class="btn" type="button" data-buy="' + esc(c.id) + '">Купить за ' + rub(c.price) + '</button>';
     } else if (waiting(c.id)) {
       actions = '<button class="btn ghost" type="button" disabled>Вы в листе ожидания</button>';
     } else {

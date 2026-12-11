@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Учи ИИ — платформа, где вы научитесь работать с нейросетями</title>
-<meta name="description" content="Учи ИИ — онлайн-платформа: научитесь работать с DeepSeek, Qwen, Gemini и Claude на задачах из своей работы. Бесплатный пробный курс, тренажёр и разбор заданий.">
-<meta property="og:title" content="Учи ИИ — платформа, где вы научитесь работать с нейросетями">
-<meta property="og:description" content="Две минуты, без регистрации. Данные WEF, Microsoft Research и ВНИИ труда — со ссылками на первоисточники.">
+<title>Учи ИИ — освойте нейросети под свою профессию, на русском</title>
+<meta name="description" content="Учи ИИ: маршрут под вашу профессию, практика на DeepSeek, Qwen, Gemini и Claude, разбор каждой работы и результат для портфолио. А ещё программа «Агент за 6 недель».">
+<meta property="og:title" content="Учи ИИ — освойте нейросети под свою профессию, на русском">
+<meta property="og:description" content="Маршрут под профессию, практика с разбором каждой работы, итог для портфолио. Данные WEF, Microsoft Research и ВНИИ труда — со ссылками на первоисточники.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/img/og.jpg">
 <meta name="theme-color" content="#F6F3EC">
@@ -116,7 +116,7 @@ ul.tick li::before{content:'✓';position:absolute;left:0;color:var(--brand);fon
 
 /* навигатор на главной: карточки чуть заметнее на фоне в клетку */
 .wrap .card{box-shadow:var(--shadow);border-radius:16px;padding:24px}
-.nav-anchor{position:relative;top:calc(-1 * var(--hdr))}
+
 .wrap .card h2{font-size:24px}
 .in-tg .wrap{padding-top:8px}
 </style>
@@ -129,149 +129,130 @@ ul.tick li::before{content:'✓';position:absolute;left:0;color:var(--brand);fon
 <!-- ГЛАВНЫЙ ЭКРАН: многослойное ночное небо. Слои (небо, звёзды, луна, облака) рисует
      assets/js/site.js, они идут за курсором и прокруткой; здесь — только текст. -->
 <section class="hero hero-split tg-hide" data-scene="hero" aria-labelledby="hero-title">
+  <!-- Градиентный фон с параллаксом: слои плывут с разной скоростью при прокрутке и за курсором (initParallax в site.js) -->
+  <div class="hero-aurora" data-parallax aria-hidden="true">
+    <i class="au au-sheet" data-depth="0.05"></i>
+    <i class="au au-a" data-depth="0.12" data-px></i>
+    <i class="au au-b" data-depth="-0.10" data-px></i>
+    <i class="au au-c" data-depth="0.22" data-px></i>
+    <i class="au au-d" data-depth="-0.06" data-px></i>
+  </div>
   <div class="pl-head">
     <div class="container hero-grid">
-      <div class="hero-copy">
-        <a class="eyebrow" href="tools.html#chat"><span class="eb-dot" aria-hidden="true"></span>Новое: чат с нейросетями прямо на сайте <span aria-hidden="true">→</span></a>
-        <h1 id="hero-title">Учи ИИ — платформа, где вы научитесь <span class="accent">работать с&nbsp;нейросетями</span></h1>
-        <p class="lead">DeepSeek, Qwen, Gemini и Claude — на задачах из вашей работы. Короткие уроки, интерактивный тренажёр и чат, где можно сразу попробовать.</p>
+      <div class="hero-copy" data-depth="0" data-fade>
+        <a class="eyebrow" href="program.html#agent"><span class="eb-dot" aria-hidden="true"></span>Новое: программа «Агент за 6 недель» <span aria-hidden="true">→</span></a>
+        <h1 id="hero-title">Освойте нейросети <span class="accent">под свою профессию</span></h1>
+        <p class="lead">На русском и с разбором каждой работы: маршрут под вашу профессию, практика на DeepSeek, Qwen, Gemini и Claude и итог, который можно показать в портфолио.</p>
+        <!-- Пункты подсвечиваются вместе с шагами демо-окна справа (initHeroStory в site.js) -->
+        <ol class="hero-points" data-hero-points>
+          <li><b>1</b><span>Выбираете профессию — получаете маршрут</span></li>
+          <li><b>2</b><span>Делаете задание из своей работы в нейросети</span></li>
+          <li><b>3</b><span>Получаете разбор: что верно, что переписать</span></li>
+          <li><b>4</b><span>Замеряете результат и кладёте в портфолио</span></li>
+        </ol>
         <div class="cta">
-          <a class="btn btn-glow" href="trial.html">Начать бесплатно <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn ghost" href="tools.html#chat">Открыть чат с ИИ</a>
+          <a class="btn btn-glow" href="courses.html">Выбрать курс <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="#start">Проверить свою профессию</a>
         </div>
         <div class="hero-trust">
           <span class="ai-logos"><img src="assets/img/ai/deepseek.svg" alt="" width="18" height="18"><img src="assets/img/ai/qwen.svg" alt="" width="18" height="18"><img src="assets/img/ai/gemini.svg" alt="" width="18" height="18"><img src="assets/img/ai/claude.svg" alt="" width="18" height="18"></span>
-          <span><b>4 нейросети в одном курсе</b><small>Пробный курс бесплатно · оплата картой и СБП · без автопродления</small></span>
+          <span><b>От 990 ₽ · без автопродления</b><small>Оплата картой и СБП · возврат в любой момент</small></span>
         </div>
       </div>
-      <div class="hero-demo" aria-hidden="true">
-        <div class="hd-win">
-          <div class="hd-top">
-            <span class="hd-tab on"><img src="assets/img/ai/deepseek.svg" alt="" width="16" height="16">DeepSeek</span>
-            <span class="hd-tab"><img src="assets/img/ai/qwen.svg" alt="" width="16" height="16">Qwen</span>
-            <span class="hd-tab"><img src="assets/img/ai/gemma.svg" alt="" width="16" height="16">Gemma</span>
+      <!-- Демо-окно: как проходит обучение, по шагам — как кофейня показывает заваривание.
+           Шаги сменяются сами (initHeroStory в site.js), по шагу можно щёлкнуть.
+           Окно декоративное: тот же смысл для экранных дикторов — в списке слева. -->
+      <div class="hero-demo" data-depth="0.06" data-px aria-hidden="true">
+        <div class="hd-win hd-story" data-hero-story>
+          <div class="hd-rail">
+            <span class="hd-step on" data-go="0"><b>1</b><span>Маршрут</span><i></i></span>
+            <span class="hd-step" data-go="1"><b>2</b><span>Задание</span><i></i></span>
+            <span class="hd-step" data-go="2"><b>3</b><span>Разбор</span><i></i></span>
+            <span class="hd-step" data-go="3"><b>4</b><span>Итог</span><i></i></span>
           </div>
-          <div class="hd-body">
-            <div class="hd-msg me">Сравни два варианта графика отпусков. Условие: на месте всегда не меньше 4 человек.</div>
-            <div class="hd-msg ai"><span class="hd-type" data-text="Лучше вариант 2 — в нём на месте всегда 4–5 человек.
-В варианте 1 с 12 по 16 июля остаются трое: условие нарушено.
-Исправленный график — таблицей ниже."></span><i class="hd-caret"></i></div>
+          <div class="hd-stage">
+            <div class="hd-scene on" data-dur="5600">
+              <p class="hd-cap">Выбираете профессию — получаете маршрут</p>
+              <div class="hd-field"><span>Кем вы работаете?</span><b data-type data-speed="70">Бухгалтер</b></div>
+              <ol class="hd-route">
+                <li style="--d:1"><em>нед. 1</em>Данные без риска</li>
+                <li style="--d:2"><em>нед. 2</em>Десять запросов вашей недели</li>
+                <li style="--d:3"><em>нед. 3</em>Проверка за нейросетью</li>
+                <li style="--d:4"><em>нед. 4</em>Свой помощник и замер</li>
+              </ol>
+            </div>
+            <div class="hd-scene" data-dur="9000">
+              <p class="hd-cap">Задание из вашей работы — прямо в нейросети</p>
+              <div class="hd-tool"><span class="hd-tab on"><img src="assets/img/ai/deepseek.svg" alt="" width="16" height="16">DeepSeek</span><span class="hd-file">график_отпусков.xlsx · без фамилий ✓</span></div>
+              <div class="hd-msg me" data-type>Сравни два варианта графика отпусков. Условие: на месте всегда не меньше 4 человек.</div>
+              <div class="hd-msg ai" data-type data-wait="700">Лучше вариант 2 — в нём на месте всегда 4–5 человек.
+В варианте 1 с 12 по 16 июля остаются трое.</div>
+            </div>
+            <div class="hd-scene" data-dur="7000">
+              <p class="hd-cap">Разбор вашей работы: что верно, что переписать</p>
+              <div class="hd-review">
+                <div class="hd-rv ok" style="--d:1"><b>✓ Верно</b>Условие задано числом — нейросеть проверила каждый день.</div>
+                <div class="hd-rv fix" style="--d:2"><b>✎ Переписать</b>Попросите показать проверку таблицей — ошибку будет видно сразу.</div>
+                <div class="hd-rv ex" style="--d:3">«…и покажи по неделям, сколько человек на месте»</div>
+              </div>
+            </div>
+            <div class="hd-scene" data-dur="6000">
+              <p class="hd-cap">Итог: замер «было — стало» в портфолио</p>
+              <div class="hd-result">
+                <div class="hd-bar" style="--d:1"><span>Было</span><i style="--w:100%"></i><b>40 мин</b></div>
+                <div class="hd-bar now" style="--d:2"><span>Стало</span><i style="--w:30%"></i><b>12 мин</b></div>
+                <div class="hd-done" style="--d:3"><b>✓</b>Итоговая работа принята<small>пример замера</small></div>
+                <div class="hd-port" style="--d:4"><i></i><span><b>Портфолио</b>Помощник «Проверка графика отпусков»</span><em>+1 работа</em></div>
+              </div>
+            </div>
           </div>
-          <div class="hd-input"><span>Напишите задачу…</span><i>↑</i></div>
         </div>
+        <span class="hd-chip c2">≈ <b>час в неделю</b></span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ДВЕ ДОРОГИ: история с фото и переключателем — одна дорога на экране за раз -->
-<section class="section home-feat tg-hide" id="features">
+<!-- С ЧЕГО НАЧАТЬ: три понятных входа вместо россыпи кнопок -->
+<section class="section tight tg-hide" id="choose" aria-labelledby="choose-title">
   <div class="container">
     <div class="section-head center reveal">
-      <span class="kicker">Платформа</span>
-      <h2 class="section-title">Всё для работы с ИИ — в одном месте</h2>
-      <p class="section-lead">Учитесь, тренируйтесь на живой нейросети и выбирайте, куда расти дальше.</p>
+      <span class="kicker">С чего начать</span>
+      <h2 class="section-title" id="choose-title">Что вам сейчас нужно?</h2>
+      <p class="section-lead">Выберите своё — остальное можно открыть позже.</p>
     </div>
-    <div class="bento">
-      <a class="bx bx-courses reveal" href="courses.html#ai">
-        <div class="bx-vis"><span class="bx-logos"><img src="assets/img/ai/deepseek.svg" alt="" width="22" height="22"><img src="assets/img/ai/qwen.svg" alt="" width="22" height="22"><img src="assets/img/ai/gemini.svg" alt="" width="22" height="22"><img src="assets/img/ai/claude.svg" alt="" width="22" height="22"></span></div>
-        <b>Курсы по нейросетям</b>
-        <p>DeepSeek, Qwen, Gemini и Claude: где какие кнопки, что им можно доверить, готовые запросы.</p>
-        <span class="bx-go">От 990 ₽ →</span>
+    <div class="pick-grid">
+      <a class="pick pick-main reveal" href="courses.html#use">
+        <span class="pick-tag">Курс · 2 490 ₽</span>
+        <b>Хочу освоить ИИ в своей работе</b>
+        <p>Нейросети на практике и разбор каждой вашей работы: что верно и что переписать.</p>
+        <span class="pick-go">Смотреть курс <span aria-hidden="true">→</span></span>
       </a>
-      <a class="bx bx-chat reveal" data-delay="1" href="tools.html#chat">
-        <div class="bx-vis"><span class="bx-msg me">Проверь письмо клиенту</span><span class="bx-msg ai">Две правки: убрать «срочно» и добавить срок ответа.</span></div>
-        <b>Чат с ИИ на сайте</b>
-        <p>Прошли урок — сразу пробуйте на живой нейросети. Есть бесплатная модель.</p>
-        <span class="bx-go">Открыть чат →</span>
+      <a class="pick reveal" data-delay="1" href="#start">
+        <span class="pick-tag">2 минуты</span>
+        <b>Хочу понять, что будет с моей профессией</b>
+        <p>Выберете профессию — получите оценку, две дороги и план на 4 недели.</p>
+        <span class="pick-go">Проверить профессию <span aria-hidden="true">↓</span></span>
       </a>
-      <a class="bx bx-tools reveal" data-delay="2" href="tools.html">
-        <div class="bx-vis"><span class="bx-light ok">Можно</span><span class="bx-light fix">Убрать данные</span><span class="bx-light no">Нельзя</span></div>
-        <b>Тренажёр</b>
-        <p>Тур по кнопкам, светофор данных, конструктор запроса и тест.</p>
-        <span class="bx-go">Попробовать →</span>
-      </a>
-      <a class="bx bx-career reveal" href="career.html">
-        <div class="bx-vis"><span class="bx-ring" style="--p:81"><b>81%</b></span><span class="bx-ringt">Бизнес-аналитик<small>уже есть 5 навыков из 7</small></span></div>
-        <b>Подбор профессии</b>
-        <p>Три шага — и 30 направлений по порядку: что у вас уже есть и чему учиться.</p>
-        <span class="bx-go">Подобрать →</span>
-      </a>
-      <a class="bx bx-ml reveal" data-delay="1" href="ml.html">
-        <div class="bx-vis"><code>model = AutoModel.from_pretrained(…)</code><code>trainer.train()</code></div>
-        <b>ML для продвинутых</b>
-        <p>Как устроены модели, где брать датасеты и как дообучить свою. Бесплатно.</p>
-        <span class="bx-go">Начать курс →</span>
+      <a class="pick reveal" data-delay="2" href="program.html#agent">
+        <span class="pick-tag">6 недель</span>
+        <b>Хочу собрать своего ИИ-агента</b>
+        <p>Каждая неделя заканчивается работающей вещью в вашем проекте, а не сертификатом.</p>
+        <span class="pick-go">Смотреть программу <span aria-hidden="true">→</span></span>
       </a>
     </div>
   </div>
 </section>
 
-<section class="section tight tg-hide" id="how">
-  <div class="container">
-    <div class="section-head center reveal"><h2 class="section-title">Как это работает</h2></div>
-    <ol class="how reveal">
-      <li><span>1</span><b>Пробный курс</b><p>Пять уроков по 5 минут: как ставить задачу и проверять ответ. Бесплатно и без регистрации.</p></li>
-      <li><span>2</span><b>Курс по своей нейросети</b><p>Кнопки, безопасность данных, секретные слова и задания из вашей работы.</p></li>
-      <li><span>3</span><b>Практика в чате</b><p>Пробуете сразу на сайте, а за разбором работ — в Telegram-бот.</p></li>
-    </ol>
-  </div>
-</section>
 
-<section class="section home-courses" id="ai-courses">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="kicker">Курсы по нейросетям</span>
-      <h2 class="section-title">Выберите нейросеть</h2>
-      <p class="section-lead">Короткий курс по каждой: кнопки, безопасность данных, готовые запросы. <a href="tools.html">Как это устроено →</a></p>
-    </div>
-    <div class="aic-grid" data-ai-courses></div>
-  </div>
-</section>
-
-<section class="section tg-hide" id="fork" style="padding-top:36px">
-  <div class="container">
-    <div class="section-head center reveal">
-      <h2 class="section-title">Две дороги</h2>
-      <p class="section-lead">Переключайте — и смотрите, что изменится.</p>
-    </div>
-    <div class="story reveal" data-story data-active="a">
-      <figure class="story-photo">
-        <picture>
-          <source media="(max-width:760px)" srcset="assets/img/story-olga-m.webp">
-          <img src="assets/img/story-olga.webp" alt="Женщина — иллюстрация к примеру" loading="lazy" decoding="async">
-        </picture>
-        <figcaption><b>Ольга, 41</b><span>бухгалтер</span></figcaption>
-        <span class="story-badge" data-badge-a>Осталась в профессии</span>
-        <span class="story-badge b" data-badge-b hidden>Сменила профессию</span>
-      </figure>
-      <div class="story-body">
-        <div class="seg" role="tablist" aria-label="Выбор дороги">
-          <button type="button" role="tab" id="road-tab-a" aria-controls="road-a" aria-selected="true" data-road="a">Дорога A<small>пользоваться ИИ</small></button>
-          <button type="button" role="tab" id="road-tab-b" aria-controls="road-b" aria-selected="false" tabindex="-1" data-road="b">Дорога Б<small>профессия в ИИ</small></button>
-        </div>
-        <div class="road" id="road-a" role="tabpanel" aria-labelledby="road-tab-a" data-panel="a">
-          <div class="when"><b>4</b><span>недели</span></div>
-          <p class="headline">Рутину делает ИИ-помощник. Она проверяет и подписывает.</p>
-          <ul class="flags"><li class="ok">Та же работа</li><li class="ok">Риск низкий</li><li>≈ час в неделю</li></ul>
-          <ol class="steps-line"><li>Данные</li><li>Запросы</li><li>Проверка</li><li>Помощник</li></ol>
-          <a class="btn" href="courses.html#use">Курсы дороги A</a>
-        </div>
-        <div class="road" id="road-b" role="tabpanel" aria-labelledby="road-tab-b" data-panel="b" hidden>
-          <div class="when"><b>4–6</b><span>месяцев</span></div>
-          <p class="headline">Новая работа — младший аналитик данных.</p>
-          <ul class="flags"><li class="warn">Новая работа</li><li class="warn">Риск выше</li><li>несколько часов в неделю</li></ul>
-          <ol class="steps-line"><li>SQL</li><li>Статистика</li><li>Дашборды</li><li>Портфолио</li><li>Отклики</li></ol>
-          <a class="btn" href="career.html">Подобрать профессию</a>
-        </div>
-      </div>
-    </div>
-    <p class="compare-note center">Пример: Ольга — собирательный образ. Фото с фотостока, человек на нём с проектом не связан.</p>
-  </div>
-</section>
-
-<div class="wrap">
-<span id="start"></span>
+<div class="wrap nav-wrap">
+<span id="start" class="nav-anchor"></span>
+<div class="nav-intro">
+<span class="kicker">Навигатор профессии</span>
+<h2 class="nav-h">Проверьте свою профессию за 2 минуты</h2>
+<p class="mut">5 коротких шагов: оценка, выбор дороги, маршрут и план. Регистрация не нужна.</p>
+<div class="nav-progress" aria-hidden="true"><i id="np" style="width:20%"></i></div>
+</div>
 
 <!-- ЭКРАН 1: выбор профессии (оригинал) -->
 <section id="s1" class="card">
@@ -360,18 +341,18 @@ ul.tick li::before{content:'✓';position:absolute;left:0;color:var(--brand);fon
 <section id="s5" class="card" hidden>
 <div class="step">Шаг 5 из 5 — план</div>
 <h2 id="plan-title"></h2>
-<p class="mut" style="font-size:14.5px">Первые четыре недели. Материал — открытые источники под свободными лицензиями, их можно изучать бесплатно.</p>
+<p class="mut" style="font-size:14.5px">Первые четыре недели. Материал — открытые источники под свободными лицензиями.</p>
 <div class="plan" id="plan"></div>
 <div class="offer">
 <h3>Пройти это не одному</h3>
-<p style="font-size:15px;margin-bottom:4px">Весь материал открыт и бесплатен — мы на нём не зарабатываем. Платят у нас за то, чего в бесплатном материале нет:</p>
+<p style="font-size:15px;margin-bottom:4px">Открытые материалы — на английском и без проверки. Мы даём русский язык, маршрут под вашу профессию, практику с проверкой и результат для портфолио:</p>
 <ul class="tick">
 <li>ИИ разбирает каждую вашу работу: что сделано верно и что переписать, с примерами</li>
 <li>Напоминание, если вы остановились — на этом месте останавливаются почти все</li>
 <li>Итоговая работа с замером: сколько минут задача занимала до и сколько после</li>
 </ul>
 <p style="font-size:13.5px;color:var(--ink2);margin:0 0 10px">Три пункта, и все три работают сегодня. Сертификата и закрытого чата у нас пока нет — появятся, скажем отдельно.</p>
-<div class="price">2 490 ₽ в месяц · первые 7 дней бесплатно · автопродления нет</div>
+<div class="price">2 490 ₽ за 31 день · автопродления нет</div>
 <p style="font-size:13px;margin:0 0 10px"><a href="offer.html" target="_blank" rel="noopener">Оферта</a> · <a href="privacy.html" target="_blank" rel="noopener">Политика обработки данных</a></p>
 <p style="font-size:13.5px;color:var(--ink2);margin-bottom:14px">Деньги не спишутся сами: автопродления нет, за два дня до конца доступа бот пришлёт ссылку, и вы решите. Многие проводят оплату через бюджет работодателя — сумма ниже порога, который согласуют без начальства.</p>
 <div id="lead">
@@ -395,6 +376,118 @@ ul.tick li::before{content:'✓';position:absolute;left:0;color:var(--brand);fon
 
 </div><!-- /.wrap навигатора -->
 
+<section class="section tight tg-hide" id="how">
+  <div class="container">
+    <div class="section-head center reveal"><span class="kicker">Как это работает</span>
+      <h2 class="section-title">Три шага от маршрута до результата</h2></div>
+    <ol class="how reveal">
+      <li><span>1</span><b>Навигатор профессии</b><p>Две минуты: оценка, две дороги и маршрут под вашу работу. Регистрация не нужна.</p></li>
+      <li><span>2</span><b>Курс по своей нейросети</b><p>Кнопки, безопасность данных, секретные слова и задания из вашей работы.</p></li>
+      <li><span>3</span><b>Практика и разбор</b><p>Делаете задания на сайте и присылаете работы — получаете разбор с примерами.</p></li>
+    </ol>
+  </div>
+</section>
+
+
+<!-- ВОЗМОЖНОСТИ ПЛАТФОРМЫ -->
+<section class="section home-feat tg-hide" id="features">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="kicker">Платформа</span>
+      <h2 class="section-title">Всё для работы с ИИ — в одном месте</h2>
+      <p class="section-lead">Учитесь, тренируйтесь на живой нейросети и выбирайте, куда расти дальше.</p>
+    </div>
+    <div class="bento">
+      <a class="bx bx-courses reveal" href="courses.html#ai">
+        <div class="bx-vis"><span class="bx-logos"><img src="assets/img/ai/deepseek.svg" alt="" width="22" height="22"><img src="assets/img/ai/qwen.svg" alt="" width="22" height="22"><img src="assets/img/ai/gemini.svg" alt="" width="22" height="22"><img src="assets/img/ai/claude.svg" alt="" width="22" height="22"></span></div>
+        <b>Курсы по нейросетям</b>
+        <p>DeepSeek, Qwen, Gemini и Claude: где какие кнопки, что им можно доверить, готовые запросы.</p>
+        <span class="bx-go">От 990 ₽ →</span>
+      </a>
+      <a class="bx bx-chat reveal" data-delay="1" href="tools.html#chat">
+        <div class="bx-vis"><span class="bx-msg me">Проверь письмо клиенту</span><span class="bx-msg ai">Две правки: убрать «срочно» и добавить срок ответа.</span></div>
+        <b>Чат с ИИ на сайте</b>
+        <p>Прошли урок — сразу пробуйте на живой нейросети.</p>
+        <span class="bx-go">Открыть чат →</span>
+      </a>
+      <a class="bx bx-tools reveal" data-delay="2" href="tools.html">
+        <div class="bx-vis"><span class="bx-light ok">Можно</span><span class="bx-light fix">Убрать данные</span><span class="bx-light no">Нельзя</span></div>
+        <b>Тренажёр</b>
+        <p>Тур по кнопкам, светофор данных, конструктор запроса и тест.</p>
+        <span class="bx-go">Попробовать →</span>
+      </a>
+      <a class="bx bx-career reveal" href="career.html">
+        <div class="bx-vis"><span class="bx-ring" style="--p:81"><b>81%</b></span><span class="bx-ringt">Бизнес-аналитик<small>уже есть 5 навыков из 7</small></span></div>
+        <b>Подбор профессии</b>
+        <p>Три шага — и 30 направлений по порядку: что у вас уже есть и чему учиться.</p>
+        <span class="bx-go">Подобрать →</span>
+      </a>
+      <a class="bx bx-ml reveal" data-delay="1" href="program.html#agent">
+        <div class="bx-vis"><code>неделя 3 · MCP → заявка в Telegram</code><code>неделя 6 · пилот у клиента</code></div>
+        <b>Агент за 6 недель</b>
+        <p>Соберите, проверьте и запустите агента для клиента. Результат каждой недели — в вашем проекте.</p>
+        <span class="bx-go">Смотреть программу →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<section class="section home-courses" id="ai-courses">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Курсы по нейросетям</span>
+      <h2 class="section-title">Выберите нейросеть</h2>
+      <p class="section-lead">Короткий курс по каждой: кнопки, безопасность данных, готовые запросы. <a href="tools.html">Как это устроено →</a></p>
+    </div>
+    <div class="aic-grid" data-ai-courses></div>
+  </div>
+</section>
+
+
+<section class="section tg-hide" id="fork" style="padding-top:36px">
+  <div class="container">
+    <div class="section-head center reveal">
+      <h2 class="section-title">Две дороги: усилить профессию или сменить</h2>
+      <p class="section-lead">Переключайте — и смотрите, что изменится. Навигатор выше подберёт вашу.</p>
+    </div>
+    <div class="story reveal" data-story data-active="a">
+      <figure class="story-photo">
+        <picture>
+          <source media="(max-width:760px)" srcset="assets/img/story-olga-m.webp">
+          <img src="assets/img/story-olga.webp" alt="Женщина — иллюстрация к примеру" loading="lazy" decoding="async">
+        </picture>
+        <figcaption><b>Ольга, 41</b><span>бухгалтер</span></figcaption>
+        <span class="story-badge" data-badge-a>Осталась в профессии</span>
+        <span class="story-badge b" data-badge-b hidden>Сменила профессию</span>
+      </figure>
+      <div class="story-body">
+        <div class="seg" role="tablist" aria-label="Выбор дороги">
+          <button type="button" role="tab" id="road-tab-a" aria-controls="road-a" aria-selected="true" data-road="a">Дорога A<small>пользоваться ИИ</small></button>
+          <button type="button" role="tab" id="road-tab-b" aria-controls="road-b" aria-selected="false" tabindex="-1" data-road="b">Дорога Б<small>профессия в ИИ</small></button>
+        </div>
+        <div class="road" id="road-a" role="tabpanel" aria-labelledby="road-tab-a" data-panel="a">
+          <div class="when"><b>4</b><span>недели</span></div>
+          <p class="headline">Рутину делает ИИ-помощник. Она проверяет и подписывает.</p>
+          <ul class="flags"><li class="ok">Та же работа</li><li class="ok">Риск низкий</li><li>≈ час в неделю</li></ul>
+          <ol class="steps-line"><li>Данные</li><li>Запросы</li><li>Проверка</li><li>Помощник</li></ol>
+          <a class="btn" href="courses.html#use">Курсы дороги A</a>
+        </div>
+        <div class="road" id="road-b" role="tabpanel" aria-labelledby="road-tab-b" data-panel="b" hidden>
+          <div class="when"><b>4–6</b><span>месяцев</span></div>
+          <p class="headline">Новая работа — младший аналитик данных.</p>
+          <ul class="flags"><li class="warn">Новая работа</li><li class="warn">Риск выше</li><li>несколько часов в неделю</li></ul>
+          <ol class="steps-line"><li>SQL</li><li>Статистика</li><li>Дашборды</li><li>Портфолио</li><li>Отклики</li></ol>
+          <a class="btn" href="career.html">Подобрать профессию</a>
+        </div>
+      </div>
+    </div>
+    <p class="compare-note center">Пример: Ольга — собирательный образ. Фото с фотостока, человек на нём с проектом не связан.</p>
+  </div>
+</section>
+
+
+
 <!-- ОТЗЫВЫ: только настоящие, из базы. Пока опубликованных нет — блок скрыт -->
 <section class="section tg-hide" id="reviews" hidden>
   <div class="container">
@@ -410,23 +503,23 @@ ul.tick li::before{content:'✓';position:absolute;left:0;color:var(--brand);fon
   <div class="container">
     <ul class="principles reveal" aria-label="Наши правила">
       <li><b>Источник</b> у каждого числа</li>
-      <li><b>Основа</b> бесплатна</li>
+      <li><b>Разбор</b> каждой работы</li>
       <li><b>Без</b> автопродления</li>
       <li><b>Без</b> громких обещаний</li>
     </ul>
   </div>
 </section>
 
-<!-- НАЧАТЬ С ПРОБНОГО КУРСА -->
+<!-- ПРИЗЫВ В КОНЦЕ СТРАНИЦЫ -->
 <section class="section tight tg-hide">
   <div class="container">
     <div class="cta-box reveal">
       <div>
-        <h2>Начните с бесплатного пробного курса</h2>
-        <p>Пять коротких уроков о том, как разговаривать с ИИ. Без регистрации.</p>
+        <h2>Начните с маршрута под свою профессию</h2>
+        <p>Две минуты в навигаторе — и вы знаете, чему учиться и в каком порядке.</p>
       </div>
       <div class="actions">
-        <a class="btn light" href="trial.html">Начать <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn light" href="#start">Проверить профессию <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn ghost" href="pricing.html">Тарифы</a>
       </div>
     </div>
@@ -496,7 +589,7 @@ $('plan-title').textContent = 'Профессия «' + name + '» — пока 
 $('plan').innerHTML = '<div class="week"><div class="n">что<br>дальше</div><div>' +
 '<h3>Мы добавим её</h3><p>Оставьте контакт — напишем, когда профессия появится. ' +
 'А пока четыре урока дороги «усилить свою профессию» подходят почти любой офисной работе ' +
-'и открыты бесплатно.</p></div></div>';
+'и подходят без изменений.</p></div></div>';
 show('s5');
 }
 
@@ -653,8 +746,8 @@ impl: [
 ],
 ana: [
 ['Таблицы, которые вы уже умеете','Переносим ваш опыт отчётности на язык аналитика.','Microsoft Data Science for Beginners — MIT, русский перевод'],
-['SQL с нуля до выборок','Запросы, соединения, группировки на живых данных.','Интерактивный тренажёр по SQL, Stepik — бесплатно'],
-['Статистика без математики','Что значит «значимо» и как не наврать в выводах.','Основы статистики, Bioinformatics Institute, Stepik — бесплатно'],
+['SQL с нуля до выборок','Запросы, соединения, группировки на живых данных.','Интерактивный тренажёр по SQL, Stepik'],
+['Статистика без математики','Что значит «значимо» и как не наврать в выводах.','Основы статистики, Bioinformatics Institute, Stepik'],
 ['Дашборд и защита выводов','Собираем визуализацию и учимся объяснять её людям.','Yandex DataLens docs — CC BY 4.0, на русском']
 ],
 soc: [
@@ -759,9 +852,9 @@ function savedHTML(linked){
 var bot = window.RAZVILKA_BOT_URL || '';
 if (linked) return '<p style="margin:0"><b>Готово.</b> Бот уже прислал ваш маршрут и первое занятие — загляните в чат.</p>';
 return '<p style="margin:0 0 8px"><b>Контакт сохранён.</b></p>' +
-(bot ? '<p style="margin:0">Все четыре занятия приходят в Telegram — ' +
+(bot ? '<p style="margin:0">Занятия приходят в Telegram — ' +
 '<a href="' + bot + '" target="_blank" rel="noopener">откройте бота</a>, ' +
-'он начнёт с первого. Это бесплатно.</p>'
+'он начнёт с первого.</p>'
 : '<p style="margin:0">Мы свяжемся с вами по оставленному контакту.</p>');
 }
 
@@ -769,8 +862,8 @@ function fallbackHTML(){
 var bot = window.RAZVILKA_BOT_URL || '';
 return '<p style="margin:0 0 8px"><b>План готов, но отправить его отсюда не получилось.</b></p>' +
 (bot ? '<p style="margin:0"><a href="' + bot + '" target="_blank" rel="noopener">Откройте бота</a>' +
-' — он пришлёт план и все четыре занятия бесплатно.</p>'
-: '<p style="margin:0">Скопируйте маршрут с этого экрана: занятия к нему бесплатны и открыты.</p>');
+' — он пришлёт план и занятия.</p>'
+: '<p style="margin:0">Скопируйте маршрут с этого экрана — он вам пригодится.</p>');
 }
 
 /* ---------- шеринг ---------- */
@@ -799,6 +892,7 @@ var el = $(x);
 if (x === 's1') return;
 el.hidden = (x !== id);
 });
+var np = $('np'); if (np) np.style.width = (+id.slice(1) * 20) + '%';
 if (id !== 's1') { var el = $(id); if (el) el.scrollIntoView({ behavior:'smooth', block:'start' }); }
 }
 

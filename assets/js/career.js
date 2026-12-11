@@ -188,7 +188,6 @@
       '<p class="cr-ai"><b>Где здесь ИИ.</b> ' + esc(t.ai) + '</p>' +
       (t.wef ? '<p class="cr-wef">' + WEF[t.wef] + '</p>' : '') +
       '<div class="cr-act">' + (t.course === 'ai-work' ? '<a class="btn sm" href="courses.html#use">Курс «ИИ в вашей работе»</a>'
-        : t.course === 'ml-advanced' ? '<a class="btn sm" href="ml.html">Курс «ML для продвинутых» — бесплатно</a>'
         : '<a class="btn sm" href="courses.html#career">Курсы и лист ожидания</a>') +
         '<a class="btn sm ghost" href="#support" data-support="form" data-kind="question">Спросить про этот путь</a></div></div></article>';
   }
