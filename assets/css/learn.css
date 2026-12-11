@@ -101,3 +101,12 @@
   .ml-body{padding:22px 18px;font-size:16px}
   .ml-body h2{font-size:24px}
 }
+
+/* Подбор профессии: курс готовится / открытые материалы */
+.cr-h .tag.cr-soon{background:var(--warn-soft);color:var(--warn)}
+.cr-learn{margin:0 0 12px;font-size:14px}
+.cr-learn span{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:4px}
+.cr-learn ul{margin:0;padding-left:18px}
+.cr-learn li{margin-bottom:3px;color:var(--ink2)}
+.cr-learn small{color:var(--mut);font-size:12.5px}
+.cr-learn-none{font-size:13.5px;color:var(--mut);margin:0 0 12px}

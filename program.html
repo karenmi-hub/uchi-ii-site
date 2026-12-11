@@ -320,7 +320,7 @@
       el.setAttribute('data-delay', String(i % 3));
       el.innerHTML =
         '<div class="meta"><span class="chip ' + ((t.months||0) >= 9 ? 'w' : 'g') + '">' + esc(t.term) + '</span>' +
-        (t.ms !== null ? '<span class="chip">балл ИИ ' + String(t.ms).replace('.', ',') + ' · медиана ' + String(MS_MEDIAN).replace('.', ',') + '</span>' : '') + '</div>' +
+        '<span class="chip w">курс готовится</span></div>' +
         '<h3>' + esc(t.name) + '</h3>' +
         '<p>' + esc(t.why) + '</p>' +
         (learn.length ? '<p class="learn">Чему научим: ' + esc(learn.join(', ')) + '</p>' : '') +

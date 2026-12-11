@@ -6,6 +6,12 @@
    наша арифметика по вашим ответам, а не прогноз; сроки — оценка при 6–8 часах
    учёбы в неделю. Пометка WEF ставится только там, где профессия есть в списках
    отчёта Future of Jobs 2025.
+
+   Курсы. Наш курс показываем только у направлений, под которые он есть в
+   каталоге (courses.json): «ИИ в вашей работе» открыт, «Внедрение ИИ» и
+   «Аналитик данных» готовятся — лист ожидания. У остальных честно пишем,
+   что курса у нас нет, и даём бесплатные открытые материалы (ссылки
+   проверены: открываются, курсы бесплатные).
    ========================================================================== */
 (function () {
   'use strict';
@@ -77,11 +83,11 @@
     T('bi', 'data', 'BI-аналитик', 6, 'tab viz sql rep ana det', 'num cre ord',
       'Собираете дашборды, по которым руководители принимают решения.', 'ИИ помогает с запросами и подсказывает, как показать данные.'),
     T('ds', 'data', 'Специалист по данным (Data Scientist)', 12, 'math ana code sql viz eng', 'num tech',
-      'Строите модели, которые предсказывают спрос, отток, риск. Нужны математика и программирование.', 'Вы сами обучаете модели машинного обучения.', 'fast', 'ml-advanced'),
+      'Строите модели, которые предсказывают спрос, отток, риск. Нужны математика и программирование.', 'Вы сами обучаете модели машинного обучения.', 'fast'),
     T('de', 'data', 'Инженер данных', 12, 'sql code tech auto det eng', 'tech ord',
       'Строите «трубы», по которым данные попадают из систем в хранилище.', 'ИИ ускоряет написание кода, но архитектуру продумываете вы.', 'fast'),
     T('ml', 'ai', 'ML-инженер', 12, 'code math ana tech eng ai', 'tech num',
-      'Обучаете и запускаете в работу модели машинного обучения, в том числе языковые.', 'Это и есть профессия про ИИ изнутри.', 'fast', 'ml-advanced'),
+      'Обучаете и запускаете в работу модели машинного обучения, в том числе языковые.', 'Это и есть профессия про ИИ изнутри.', 'fast'),
     T('qa', 'it', 'Тестировщик', 5, 'det ctrl doc txt find tech', 'ord tech',
       'Ищете ошибки в сайтах и приложениях до того, как их найдут пользователи.', 'ИИ пишет тест-кейсы и автотесты, вы решаете, что проверять.'),
     T('py', 'it', 'Разработчик на Python', 10, 'code tech det find eng math', 'tech num',
@@ -125,6 +131,50 @@
     T('med', 'biz', 'Медиатор, специалист по трудовым спорам', 12, 'law neg txt risk doc cli', 'ppl ord',
       'Помогаете сторонам конфликта договориться без суда.', 'ИИ готовит документы, доверие сторон — только к человеку.')
   ];
+  /* Бесплатные открытые материалы: [название, ссылка, условия] */
+  var M = {
+    genai:  ['Generative AI for Beginners, Microsoft', 'https://github.com/microsoft/generative-ai-for-beginners', 'MIT, есть русский перевод'],
+    prompt: ['Prompt Engineering Guide', 'https://www.promptingguide.ai/ru', 'MIT, на русском'],
+    ds:     ['Data Science for Beginners, Microsoft', 'https://github.com/microsoft/Data-Science-For-Beginners', 'MIT, есть русский перевод'],
+    sql:    ['Интерактивный тренажёр по SQL', 'https://stepik.org/course/63054/promo', 'Stepik, бесплатно, на русском'],
+    stat:   ['Основы статистики', 'https://stepik.org/course/76/promo', 'Stepik, бесплатно, на русском'],
+    py:     ['Программирование на Python', 'https://stepik.org/course/67/promo', 'Stepik, бесплатно, на русском'],
+    qa:     ['Автоматизация тестирования с помощью Selenium и Python', 'https://stepik.org/course/575/promo', 'Stepik, бесплатно, на русском'],
+    ml:     ['ML for Beginners, Microsoft', 'https://github.com/microsoft/ML-For-Beginners', 'MIT'],
+    ai:     ['AI for Beginners, Microsoft', 'https://github.com/microsoft/AI-For-Beginners', 'MIT'],
+    llm:    ['LLM Course, Hugging Face', 'https://huggingface.co/learn/llm-course', 'Apache 2.0'],
+    agents: ['AI Agents for Beginners, Microsoft', 'https://github.com/microsoft/ai-agents-for-beginners', 'MIT, есть русский перевод'],
+    mcp:    ['MCP for Beginners, Microsoft', 'https://github.com/microsoft/mcp-for-beginners', 'MIT'],
+    sec:    ['Security-101, Microsoft', 'https://github.com/microsoft/Security-101', 'общественное достояние, есть русский перевод'],
+    lens:   ['Документация Yandex DataLens', 'https://yandex.cloud/ru/docs/datalens/', 'на русском'],
+    k8s:    ['Основы Kubernetes — интерактивный учебник', 'https://kubernetes.io/ru/docs/tutorials/kubernetes-basics/', 'CC BY 4.0, на русском'],
+    web:    ['Web Dev for Beginners, Microsoft', 'https://github.com/microsoft/Web-Dev-For-Beginners', 'MIT'],
+    tw:     ['Technical Writing One, Google', 'https://developers.google.com/tech-writing/one', 'CC BY 4.0, на английском'],
+    hr:     ['BUS301: Human Resource Management, Saylor Academy', 'https://learn.saylor.org/course/BUS301', 'бесплатно, на английском'],
+    fin:    ['BUS202: Principles of Finance, Saylor Academy', 'https://learn.saylor.org/course/BUS202', 'бесплатно, на английском'],
+    mkt:    ['BUS203: Principles of Marketing, Saylor Academy', 'https://learn.saylor.org/course/BUS203', 'бесплатно, на английском'],
+    z44:    ['Закон 44-ФЗ о контрактной системе в закупках', 'http://www.consultant.ru/document/cons_doc_LAW_144624/', 'КонсультантПлюс, бесплатно'],
+    z193:   ['Закон 193-ФЗ о процедуре медиации', 'http://www.consultant.ru/document/cons_doc_LAW_103038/', 'КонсультантПлюс, бесплатно'],
+    ux:     ['10 эвристик юзабилити, Nielsen Norman Group', 'https://www.nngroup.com/articles/ten-usability-heuristics/', 'статья, на английском'],
+    pm:     ['BUS402: Project Management, Saylor Academy', 'https://learn.saylor.org/course/BUS402', 'бесплатно, на английском'],
+    comm:   ['BUS210: Business Communication, Saylor Academy', 'https://learn.saylor.org/course/BUS210', 'бесплатно, на английском'],
+    neg:    ['BUS403: Negotiations and Conflict Management, Saylor Academy', 'https://learn.saylor.org/course/BUS403', 'бесплатно, на английском']
+  };
+  var LEARN = {
+    boost: 'prompt genai', impl: 'agents mcp', aitrain: 'prompt genai', content: 'prompt genai',
+    ana: 'ds sql stat', bi: 'sql lens ds', ds: 'stat py ml', de: 'sql py ds', ml: 'py ml llm ai',
+    qa: 'qa py', py: 'py', nocode: 'agents mcp', sa: 'sql tw', ba: 'ds sql', devops: 'k8s py',
+    soc: 'sec', ux: 'ux web', comp: 'sec', proc: 'z44', hr: 'hr', fin: 'fin stat', mkt: 'mkt',
+    techwr: 'tw', med: 'z193 neg', pmgr: 'pm', prod: 'pm ux', cs: 'comm neg', sup: 'sec',
+    method: 'genai prompt', mp: 'mkt'
+  };
+  /* Статус курса — из каталога. До загрузки: ai-work открыт, остальные готовятся */
+  var CAT = { 'ai-work': { status: 'open', title: 'ИИ в вашей работе' } };
+  fetch('courses.json').then(function (r) { return r.json(); }).then(function (d) {
+    (d.courses || d || []).forEach(function (c) { CAT[c.id] = c; });
+    if (st.step === 4) renderResults();
+  }).catch(function () {});
+
   var WEF = { fast: 'WEF Future of Jobs 2025: в топ-15 самых быстрорастущих профессий мира',
               abs: 'WEF Future of Jobs 2025: в топ-15 профессий с наибольшим приростом рабочих мест' };
 
@@ -177,18 +227,43 @@
       return '<button type="button" class="chip-btn" aria-pressed="' + (st.time === x[0]) + '" data-time="' + x[0] + '">' + x[1] + '</button>';
     }).join('');
   }
+  function courseOf(t) { return t.course ? (CAT[t.course] || { status: 'soon' }) : null; }
+  function courseTag(t) {
+    var c = courseOf(t);
+    if (!c) return '<span class="tag warn">у нас курса нет</span>';
+    return c.status === 'open' ? '<span class="tag">есть курс</span>' : '<span class="tag cr-soon">курс готовится</span>';
+  }
+  function courseBtn(t) {
+    var c = courseOf(t);
+    if (!c) return '';
+    return c.status === 'open'
+      ? '<a class="btn sm" href="courses.html#' + (c.branch === 'career' ? 'career' : 'use') + '">Курс «' + esc(c.title) + '»</a>'
+      : '<a class="btn sm" href="courses.html#career">В лист ожидания</a>';
+  }
+  function learnBlock(t) {
+    var keys = (LEARN[t.id] || '').split(' ').filter(Boolean);
+    var head = courseOf(t) ? 'Бесплатно, пока ждёте курс или в дополнение к нему' : 'Учиться бесплатно — открытые материалы';
+    if (courseOf(t) && courseOf(t).status === 'open') head = 'В дополнение к курсу — бесплатно';
+    if (!keys.length) {
+      return courseOf(t) ? '' : '<p class="cr-learn-none">Проверенных бесплатных материалов по этому направлению мы пока не подобрали — не будем подсовывать случайные. Спросите нас — подскажем, с чего начать.</p>';
+    }
+    return '<div class="cr-learn"><span>' + head + '</span><ul>' + keys.map(function (k) {
+      var m = M[k];
+      return '<li><a href="' + esc(m[1]) + '" target="_blank" rel="noopener">' + esc(m[0]) + '</a> <small>' + esc(m[2]) + '</small></li>';
+    }).join('') + '</ul></div>';
+  }
   function card(t, r, top) {
     return '<article class="cr-card' + (top ? ' top' : '') + '">' +
       '<div class="cr-fit" style="--p:' + r.fit + '"><b>' + r.fit + '%</b><span>совпадение</span></div>' +
       '<div class="cr-main"><div class="cr-h"><h3>' + esc(t.name) + '</h3><span class="tag">' + G[t.g] + '</span>' +
-        '<span class="tag' + (r.late ? ' warn' : '') + '">' + (t.m >= 12 ? 'от года' : '≈ ' + t.m + ' мес.') + '</span></div>' +
+        '<span class="tag' + (r.late ? ' warn' : '') + '">' + (t.m >= 12 ? 'от года' : '≈ ' + t.m + ' мес.') + '</span>' + courseTag(t) + '</div>' +
       '<p>' + esc(t.what) + '</p>' +
       '<div class="cr-sk"><div><span>Уже есть ' + r.have.length + ' из ' + t.need.length + '</span>' + (r.have.map(function (k) { return '<i class="ok">' + esc(SK[k]) + '</i>'; }).join('') || '<i>пока ничего — начнёте с нуля</i>') + '</div>' +
         (r.miss.length ? '<div><span>Предстоит освоить</span>' + r.miss.map(function (k) { return '<i>' + esc(SK[k]) + '</i>'; }).join('') + '</div>' : '') + '</div>' +
       '<p class="cr-ai"><b>Где здесь ИИ.</b> ' + esc(t.ai) + '</p>' +
       (t.wef ? '<p class="cr-wef">' + WEF[t.wef] + '</p>' : '') +
-      '<div class="cr-act">' + (t.course === 'ai-work' ? '<a class="btn sm" href="courses.html#use">Курс «ИИ в вашей работе»</a>'
-        : '<a class="btn sm" href="courses.html#career">Курсы и лист ожидания</a>') +
+      learnBlock(t) +
+      '<div class="cr-act">' + courseBtn(t) +
         '<a class="btn sm ghost" href="#support" data-support="form" data-kind="question">Спросить про этот путь</a></div></div></article>';
   }
   function renderResults() {

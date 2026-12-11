@@ -72,7 +72,7 @@ input[type=text]{width:100%;font:inherit;font-size:17px;padding:13px 14px;border
 .kv .v{font-family:var(--mono);font-size:14.5px;white-space:nowrap;text-align:right}
 .note{border-left:3px solid var(--line2);background:var(--sunk);padding:13px 16px;border-radius:0 var(--r) var(--r) 0;margin:14px 0;font-size:14.5px;color:var(--ink2)}
 .note.warn{border-left-color:var(--warn);background:var(--warn-soft)}
-.note b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:5px}
+.note>b{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:5px}
 .note p:last-child{margin-bottom:0}
 .slider{margin:16px 0}
 .slider label{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px}
@@ -118,6 +118,26 @@ ul.tick li::before{content:'✓';position:absolute;left:0;color:var(--brand);fon
 .wrap .card{box-shadow:var(--shadow);border-radius:16px;padding:24px}
 
 .wrap .card h2{font-size:24px}
+
+/* шаг 1: группы, поиск, своя профессия */
+.chip[aria-pressed=true]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.list small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.list{max-height:360px;overflow-y:auto}
+.linkbtn{font:inherit;font-size:14.5px;background:none;border:0;padding:0;margin-top:14px;color:var(--brand);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.own{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.own .lbl{display:block;font-size:14.5px;color:var(--ink2);margin:12px 0 0}
+/* шаг 2: длинные значения переносятся */
+.kv .v.w{white-space:normal;max-width:58%}
+.tasks{margin:8px 0 0;padding-left:20px;font-size:15px;color:var(--ink2)}
+.tasks li{margin-bottom:4px}
+/* шаг 4–5: курс готовится, открытые материалы */
+.soon{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--warn-soft);color:var(--warn);vertical-align:3px;margin-left:4px}
+.om{list-style:none;padding:0;margin:10px 0 0}
+.om li{padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+.om li:first-child{border-top:0}
+.om a{font-weight:600}
+.om .lic{font-family:var(--mono);font-size:12px;color:var(--mut)}
+@media(max-width:520px){.kv{flex-direction:column;gap:3px}.kv .v,.kv .v.w{text-align:left;max-width:none;white-space:normal}}
 .in-tg .wrap{padding-top:8px}
 </style>
 </head>
@@ -258,10 +278,19 @@ ul.tick li::before{content:'✓';position:absolute;left:0;color:var(--brand);fon
 <section id="s1" class="card">
 <div class="step">Шаг 1 из 5</div>
 <h2>Кем вы работаете?</h2>
-<p class="mut" style="font-size:14.5px">Начните печатать или выберите из списка.</p>
-<input type="text" id="q" placeholder="например, бухгалтер" autocomplete="off" aria-label="Ваша профессия">
+<p class="mut" style="font-size:14.5px">Начните печатать или откройте группу. В списке <span id="prof-count">67</span> профессий, а если вашей нет, впишите её сами.</p>
+<input type="text" id="q" placeholder="например, бухгалтер, юрист, маркетолог" autocomplete="off" aria-label="Ваша профессия">
 <div class="list" id="hits" hidden></div>
-<div class="chips" id="chips"></div>
+<div class="chips" id="chips" role="group" aria-label="Группы профессий"></div>
+<div class="list" id="glist" hidden></div>
+<button type="button" class="linkbtn" id="own-open">Моей профессии нет — вписать свою</button>
+<div class="own" id="own" hidden>
+<label class="lbl" for="own-name" style="margin-top:0">Как называется ваша работа</label>
+<input type="text" id="own-name" maxlength="80" autocomplete="off" placeholder="например, менеджер маркетплейса">
+<span class="lbl" id="own-g-lbl">На что она больше похожа — оценку возьмём по этой группе</span>
+<div class="chips" id="own-groups" role="group" aria-labelledby="own-g-lbl"></div>
+<div class="row"><button class="btn" id="own-go" type="button">Продолжить</button></div>
+</div>
 </section>
 
 <!-- ЭКРАН 2: оценка (оригинал) -->
@@ -273,13 +302,20 @@ ul.tick li::before{content:'✓';position:absolute;left:0;color:var(--brand);fon
 <div class="band" id="p-band">—</div>
 </div>
 <div class="meter" id="p-meter"><i style="width:0"></i></div>
-<p class="mut mono" style="font-size:12.5px;margin:0">Ориентир, а не измерение. Как он считается — раскрыто ниже</p>
+<p class="mut mono" style="font-size:12.5px;margin:0">Насколько ваша работа пересекается с тем, что ИИ уже делает. Ориентир, а не измерение — как он считается, раскрыто ниже</p>
+<div class="note" id="p-own" hidden></div>
 <div style="margin-top:18px">
-<div class="kv"><span class="k">Прогноз WEF по профессии, 2025–2030</span><span class="v" id="p-wef"></span></div>
-<div class="kv"><span class="k">Место в топ-15 сокращающихся</span><span class="v" id="p-rank"></span></div>
-<div class="kv"><span class="k">ВНИИ труда при Минтруде, группа «служащие»</span><span class="v">риск замещения 82%</span></div>
+<div class="kv"><span class="k">Microsoft Research: насколько ИИ уже применяется в профессии</span><span class="v w" id="p-ms"></span></div>
+<div class="kv"><span class="k">Прогноз WEF по профессии, 2025–2030</span><span class="v w" id="p-wef"></span></div>
+<div class="kv" id="p-clerk"><span class="k">ВНИИ труда при Минтруде, группа «служащие»</span><span class="v">риск замещения 82%</span></div>
 <div class="kv"><span class="k">hh.ru: вакансии с ИИ-навыками</span><span class="v">×2,7 за год, +11% к зарплате</span></div>
 </div>
+<div id="p-tasks-box">
+<h3 style="margin-top:20px">Где ИИ уже помогает в этой работе</h3>
+<ol class="tasks" id="p-tasks"></ol>
+<p class="mut" style="font-size:13px;margin:8px 0 0" id="p-tasks-src"></p>
+</div>
+<p class="mut" style="font-size:13px;margin:12px 0 0" id="p-note" hidden></p>
 <h3 style="margin-top:22px">Уточните под себя</h3>
 <p class="mut" style="font-size:14.5px">Средний балл по профессии мало что говорит лично о вас. Передвиньте ползунки так, чтобы они отражали вес каждой части в вашей неделе — важны пропорции между ними, а не сумма.</p>
 <div class="slider"><label for="r-rout"><span>Рутина с документами и таблицами</span><span id="v-rout">40</span></label>
@@ -292,7 +328,8 @@ ul.tick li::before{content:'✓';position:absolute;left:0;color:var(--brand);fon
 <input type="range" id="r-hard" min="0" max="100" value="20"></div>
 <div class="note warn">
 <b>Как считается это число и почему ему нельзя верить как измерению</b>
-<p>За основу берётся прогноз WEF по вашей профессии, дальше он сдвигается вашими ответами: доля рутины повышает оценку, доля личной ответственности и живого общения понижает. <b>Это наша собственная шкала, а не показатель из исследования.</b> Мы придумали её, чтобы разговор был о вашей работе, а не о средней по больнице.</p>
+<p>За основу берётся место профессии среди 785 профессий в открытом датасете Microsoft Research: у скольких процентов профессий ИИ применяется меньше, чем в вашей. Дальше основа сдвигается вашими ответами: доля рутины повышает оценку, доля личной ответственности и живого общения понижает. <b>Это наша собственная шкала, а не показатель из исследования.</b> Мы придумали её, чтобы разговор был о вашей работе, а не о средней по больнице.</p>
+<p>Авторы датасета отдельно предупреждают: он показывает, насколько ИИ <b>уже применяется</b> в работе (диалоги пользователей в США, 2024 год), а не то, что ИИ может профессию заменить.</p>
 <p>И более общее: такие прогнозы сбываются плохо. Оценка «47% профессий исчезнут» (2013) не подтвердилась — экономика США с тех пор создала 16 млн рабочих мест, а корреляция прогноза с реальностью составила 0,26. Это ориентир для размышления, а не приговор.</p>
 </div>
 <div class="row"><button class="btn" id="to3">Дальше — что с этим делать</button></div>
@@ -313,7 +350,7 @@ ul.tick li::before{content:'✓';position:absolute;left:0;color:var(--brand);fon
 <button class="path" data-path="move">
 <span class="tag">Дорога Б · длинная</span>
 <h3>Перейти в смежную профессию</h3>
-<p>Семь направлений, где ваш опыт засчитывается. Честно: вход дольше и труднее, чем обещают курсы.</p>
+<p>Два направления, под которые мы готовим курсы, и бесплатные открытые материалы по тем, которых у нас нет. Честно: вход дольше и труднее, чем обещают курсы.</p>
 <span class="term">от 2 месяцев</span>
 </button>
 </div>
@@ -330,9 +367,10 @@ ul.tick li::before{content:'✓';position:absolute;left:0;color:var(--brand);fon
 <h2 id="s4-title">Ваши маршруты</h2>
 <p class="mut" style="font-size:14.5px" id="s4-sub"></p>
 <div id="routes"></div>
-<div class="note" id="ms-note" hidden>
-<b>О балле ИИ</b>
-<p>Балл взят из открытого датасета Microsoft Research: он показывает, <b>насколько ИИ уже применяется</b> в профессии, и измерен на диалогах пользователей в США за 2024 год. Авторы отдельно предупреждают, что его нельзя трактовать как способность ИИ заменить профессию. Мы приводим его как справку, а не как прогноз по российскому рынку.</p>
+<div id="open-mat" hidden>
+<h3 style="margin-top:22px">Других курсов у нас пока нет — вот бесплатные открытые</h3>
+<p class="mut" style="font-size:14.5px;margin:4px 0 0">Если ваша цель — не одно из направлений выше, не ждите нас: эти курсы бесплатные, под свободными лицензиями, их делают Microsoft, Hugging Face и Яндекс. Сверху — то, что ближе к вашей группе профессий.</p>
+<ul class="om" id="om-list"></ul>
 </div>
 <div class="row"><button class="btn ghost" id="back3">← Другая дорога</button></div>
 </section>
@@ -341,9 +379,14 @@ ul.tick li::before{content:'✓';position:absolute;left:0;color:var(--brand);fon
 <section id="s5" class="card" hidden>
 <div class="step">Шаг 5 из 5 — план</div>
 <h2 id="plan-title"></h2>
-<p class="mut" style="font-size:14.5px">Первые четыре недели. Материал — открытые источники под свободными лицензиями.</p>
+<p class="mut" style="font-size:14.5px" id="plan-sub">Первые четыре недели. Материал — открытые источники под свободными лицензиями.</p>
 <div class="plan" id="plan"></div>
 <div class="offer">
+<div id="offer-wait" hidden>
+<h3 id="wait-title">Курс готовится</h3>
+<p style="font-size:15px;margin-bottom:10px" id="wait-text"></p>
+</div>
+<div id="offer-buy">
 <h3>Пройти это не одному</h3>
 <p style="font-size:15px;margin-bottom:4px">Открытые материалы — на английском и без проверки. Мы даём русский язык, маршрут под вашу профессию, практику с проверкой и результат для портфолио:</p>
 <ul class="tick">
@@ -355,6 +398,7 @@ ul.tick li::before{content:'✓';position:absolute;left:0;color:var(--brand);fon
 <div class="price">2 490 ₽ за 31 день · автопродления нет</div>
 <p style="font-size:13px;margin:0 0 10px"><a href="offer.html" target="_blank" rel="noopener">Оферта</a> · <a href="privacy.html" target="_blank" rel="noopener">Политика обработки данных</a></p>
 <p style="font-size:13.5px;color:var(--ink2);margin-bottom:14px">Деньги не спишутся сами: автопродления нет, за два дня до конца доступа бот пришлёт ссылку, и вы решите. Многие проводят оплату через бюджет работодателя — сумма ниже порога, который согласуют без начальства.</p>
+</div>
 <div id="lead">
 <input type="text" id="contact" placeholder="Telegram @ник или почта" aria-label="Контакт для плана">
 <label style="display:flex;gap:9px;align-items:flex-start;margin-top:12px;font-size:13.5px;color:var(--ink2)">
@@ -547,58 +591,153 @@ window.addEventListener('load', bindTG);
 var $ = function(id){ return document.getElementById(id); };
 var state = { prof:null, path:null, target:null, score:0 };
 
-/* ---------- ОРИГИНАЛЬНЫЙ КОД ВЫБОРА ПРОФЕССИИ ---------- */
-var chips = $('chips');
-['acc','sec','bank','legal','tele','data'].forEach(function(id){
-var p = PROFS.find(function(x){return x.id===id;});
-if(!p) return;
-var b = document.createElement('button');
-b.className='chip'; b.type='button'; b.textContent = p.name.split(',')[0];
+/* ---------- экран 1: выбор профессии ---------- */
+function norm(s){ return String(s||'').toLowerCase().replace(/ё/g,'е'); }
+function groupName(id){ var g = PROF_GROUPS.find(function(x){ return x.id === id; }); return g ? g.name : ''; }
+if ($('prof-count')) $('prof-count').textContent = PROFS.length;
+
+var q = $('q'), hits = $('hits'), glist = $('glist'), chips = $('chips');
+
+function profButton(p){
+var b = document.createElement('button'); b.type = 'button';
+b.innerHTML = esc(p.name) + '<small>' + esc(groupName(p.group)) + '</small>';
 b.onclick = function(){ pick(p); };
+return b;
+}
+
+/* Группы: нажали — раскрылся список профессий группы */
+PROF_GROUPS.forEach(function(g){
+var b = document.createElement('button');
+b.className = 'chip'; b.type = 'button'; b.textContent = g.name;
+b.setAttribute('aria-pressed', 'false'); b.dataset.g = g.id;
+b.onclick = function(){
+var open = b.getAttribute('aria-pressed') === 'true';
+Array.prototype.forEach.call(chips.children, function(c){ c.setAttribute('aria-pressed','false'); });
+glist.innerHTML = '';
+if (open){ glist.hidden = true; return; }
+b.setAttribute('aria-pressed', 'true');
+PROFS.filter(function(p){ return p.group === g.id; })
+.sort(function(a,c){ return a.name.localeCompare(c.name, 'ru'); })
+.forEach(function(p){ glist.appendChild(profButton(p)); });
+glist.hidden = false; hits.hidden = true;
+};
 chips.appendChild(b);
 });
 
-var q = $('q'), hits = $('hits');
-q.addEventListener('input', function(){
-var v = q.value.trim().toLowerCase();
-hits.innerHTML='';
-if (v.length < 2){ hits.hidden = true; return; }
-var found = PROFS.filter(function(p){ return p.name.toLowerCase().indexOf(v) >= 0; });
-if (!found.length){
-hits.innerHTML = '';
-var b = document.createElement('button');
-b.type = 'button';
-b.innerHTML = '<b>Вашей профессии пока нет в списке</b><br>' +
-'<span style="color:var(--mut);font-size:13.5px">Мы начали с двенадцати, по которым есть прогноз WEF. ' +
-'Нажмите — оставьте профессию и контакт, добавим её и напишем вам.</span>';
-b.onclick = function(){ missing(q.value.trim()); };
-hits.appendChild(b); hits.hidden = false; return;
+/* Поиск по названию и синонимам: каждое слово запроса должно найтись
+   в начале какого-нибудь слова профессии */
+function search(v){
+var words = norm(v).split(/[\s,.\-–]+/).filter(Boolean);
+if (!words.length) return [];
+return PROFS.map(function(p){
+var hay = norm(p.name + ' ' + p.syn).split(/[\s,.\-–()«»]+/);
+var score = 0;
+for (var i = 0; i < words.length; i++){
+var w = words[i], hit = 0;
+for (var j = 0; j < hay.length; j++){
+if (hay[j] === w){ hit = 3; break; }
+if (hay[j].indexOf(w) === 0) hit = Math.max(hit, 2);
+else if (w.length >= 4 && hay[j].indexOf(w.slice(0, -1)) === 0) hit = Math.max(hit, 1);
 }
-found.forEach(function(p){
-var b=document.createElement('button'); b.type='button'; b.textContent=p.name;
-b.onclick=function(){ pick(p); };
+if (!hit) return null;
+score += hit;
+}
+if (norm(p.name).indexOf(norm(v)) === 0) score += 2;
+return { p:p, s:score };
+}).filter(Boolean).sort(function(a,b){ return b.s - a.s; }).slice(0, 8)
+.map(function(o){ return o.p; });
+}
+
+q.addEventListener('input', function(){
+var v = q.value.trim();
+hits.innerHTML = '';
+if (v.length < 2){ hits.hidden = true; return; }
+glist.hidden = true;
+Array.prototype.forEach.call(chips.children, function(c){ c.setAttribute('aria-pressed','false'); });
+var found = search(v);
+found.forEach(function(p){ hits.appendChild(profButton(p)); });
+var b = document.createElement('button'); b.type = 'button';
+b.innerHTML = '<b>' + (found.length ? 'Нет моей — вписать «' + esc(v) + '»' : 'Такой профессии в списке нет') + '</b>' +
+'<small>Выберете похожую группу — оценку возьмём по ней, а профессию мы добавим.</small>';
+b.onclick = function(){ openOwn(v); };
 hits.appendChild(b);
-});
 hits.hidden = false;
 });
 
-function missing(name){
-state.prof = null; state.missing = name;
-hits.hidden = true;
-$('plan-title').textContent = 'Профессия «' + name + '» — пока не в списке';
-$('plan').innerHTML = '<div class="week"><div class="n">что<br>дальше</div><div>' +
-'<h3>Мы добавим её</h3><p>Оставьте контакт — напишем, когда профессия появится. ' +
-'А пока четыре урока дороги «усилить свою профессию» подходят почти любой офисной работе ' +
-'и подходят без изменений.</p></div></div>';
-show('s5');
+/* Своя профессия: название + похожая группа */
+var ownGroup = null;
+PROF_GROUPS.forEach(function(g){
+var b = document.createElement('button');
+b.className = 'chip'; b.type = 'button'; b.textContent = g.name;
+b.setAttribute('aria-pressed', 'false');
+b.onclick = function(){
+ownGroup = g.id;
+Array.prototype.forEach.call($('own-groups').children, function(c){ c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+};
+$('own-groups').appendChild(b);
+});
+function openOwn(name){
+$('own').hidden = false; hits.hidden = true; glist.hidden = true;
+if (name) $('own-name').value = name;
+$('own-name').focus();
 }
+$('own-open').onclick = function(){ openOwn(q.value.trim()); };
+$('own-go').onclick = function(){
+var name = $('own-name').value.trim();
+if (name.length < 2){ $('own-name').focus(); return; }
+if (!ownGroup){ $('own-groups').firstElementChild.focus(); return; }
+pick(ownProf(name, ownGroup));
+};
+
+/* Профессия, которой нет в списке, получает медиану своей группы:
+   pct группы, навыки, которые есть хотя бы у 40% её профессий,
+   и задачи, которые в группе встречаются чаще всего */
+function ownProf(name, gid){
+var g = PROF_GROUPS.find(function(x){ return x.id === gid; });
+var list = PROFS.filter(function(p){ return p.group === gid; });
+var sk = {}, tk = {};
+list.forEach(function(p){
+p.skills.forEach(function(s){ sk[s] = (sk[s]||0) + 1; });
+p.tasks.forEach(function(t){ tk[t] = (tk[t]||0) + 1; });
+});
+return {
+id:'own', own:true, name:name, group:gid, pct:g.pct, ms:null,
+skills:Object.keys(sk).filter(function(s){ return sk[s] >= list.length * 0.4; }),
+tasks:Object.keys(tk).sort(function(a,b){ return tk[b] - tk[a]; }).slice(0, 3)
+};
+}
+
+function num(x){ return String(x).replace('.', ','); }
 
 function pick(p){
 state.prof = p;
-hits.hidden = true; q.value = p.name;
+hits.hidden = true; glist.hidden = true;
+if (!p.own) q.value = p.name;
 $('p-name').textContent = p.name;
-$('p-wef').textContent = '−' + p.drop + '%';
-$('p-rank').textContent = '№' + p.rank + ' из 15';
+var own = $('p-own');
+if (p.own){
+own.hidden = false;
+own.innerHTML = '<b>Оценка по группе</b><p>Профессии «' + esc(p.name) + '» нет в нашем списке, поэтому все цифры ниже — медиана группы «' +
+esc(groupName(p.group)) + '». Мы получим ваш запрос, когда вы оставите контакт, и добавим профессию с её собственными данными.</p>';
+$('p-ms').textContent = 'в группе ИИ применяется больше, чем в ' + p.pct + '% профессий';
+} else {
+own.hidden = true;
+$('p-ms').textContent = 'больше, чем в ' + p.pct + '% из ' + MS_TOTAL + ' профессий · балл ' + num(p.ms) + ' при медиане ' + num(MS_MEDIAN);
+}
+$('p-wef').textContent = p.drop
+? '−' + p.drop + '% · №' + p.rank + ' в топ-15 сокращающихся'
+: (p.own ? 'по группе прогноза нет' : 'в топ-15 сокращающихся не входит');
+$('p-clerk').hidden = !p.clerk;
+var tl = $('p-tasks'); tl.innerHTML = '';
+(p.tasks || []).forEach(function(t){
+var li = document.createElement('li'); li.textContent = t.charAt(0).toUpperCase() + t.slice(1); tl.appendChild(li);
+});
+$('p-tasks-box').hidden = !(p.tasks && p.tasks.length);
+$('p-tasks-src').textContent = p.own
+? 'Задачи, которые чаще всего встречаются в профессиях группы. Источник — Microsoft Research, Working with AI.'
+: 'Рабочие задачи, которые больше всего дают профессии в балл. Источник — Microsoft Research, Working with AI, строка «' + p.msRow + '».';
+var note = $('p-note');
+note.hidden = !p.note; note.textContent = p.note || '';
 recalc();
 show('s2');
 }
@@ -615,7 +754,8 @@ if (!state.prof) return;
 var rout = +R.rout.value, ppl = +R.ppl.value, resp = +R.resp.value, hard = +R.hard.value;
 var sum = rout + ppl + resp + hard || 1;
 rout = rout/sum; ppl = ppl/sum; resp = resp/sum; hard = hard/sum;
-var base = state.prof.drop * 2;
+// Основа — процентиль профессии в датасете Microsoft (0–100)
+var base = state.prof.pct;
 var s = base * (0.55 + 0.9*rout + 0.15*hard) - 100*(0.28*resp + 0.18*ppl);
 s = Math.max(5, Math.min(95, Math.round(s)));
 state.score = s;
@@ -666,6 +806,30 @@ function learnOf(target){
 return (target.teaches || []).map(function(s){ return SKILLS[s]; });
 }
 
+/* Статус курса берём из каталога courses.json — тот же файл читает бот.
+   Пока каталог не загрузился, считаем: дорога A открыта, дорога Б готовится. */
+var CATALOG = {};
+fetch('courses.json').then(function(r){ return r.json(); }).then(function(d){
+(d.courses || d || []).forEach(function(c){ CATALOG[c.id] = c; });
+}).catch(function(){});
+function isSoon(t){
+var c = CATALOG[t.course];
+return c ? c.status !== 'open' : t.type === 'move';
+}
+
+function openMaterials(){
+var box = $('om-list'); box.innerHTML = '';
+var g = state.prof ? state.prof.group : null;
+OPEN_MATERIALS.slice().sort(function(a,b){
+return (b.groups.indexOf(g) >= 0) - (a.groups.indexOf(g) >= 0);
+}).forEach(function(m){
+var li = document.createElement('li');
+li.innerHTML = '<b style="color:var(--ink)">' + esc(m.area) + '</b> — <a href="' + esc(m.u) + '" target="_blank" rel="noopener">' +
+esc(m.title) + '</a> <span class="lic">· ' + esc(m.lic) + '</span><br>' + esc(m.note);
+box.appendChild(li);
+});
+}
+
 function routes(){
 var box = $('routes'); box.innerHTML = '';
 var list = TARGETS.filter(function(t){ return t.type === state.path; });
@@ -679,7 +843,7 @@ var best = list.length ? Math.max.apply(null, list.map(function(o){ return o.ft;
 $('s4-title').textContent = state.path === 'boost' ? 'Дорога A: усилить свою профессию' : 'Дорога Б: куда можно перейти';
 $('s4-sub').textContent = state.path === 'boost'
 ? 'Один маршрут, четыре недели. Вы остаётесь в своей профессии.'
-: 'Процент — доля навыков цели, которые у вас уже есть. Сортировка по нему же, никаких скрытых поправок. Срок обучения и спрос указаны на каждой карточке: взвесьте их сами.';
+: 'Здесь только то, под что мы действительно готовим курсы. Процент — доля навыков направления, которые у вас уже есть; сортировка по нему и по сроку обучения.';
 
 if (state.path === 'move' && best < 45){
 var warn = document.createElement('div');
@@ -692,17 +856,15 @@ box.appendChild(warn);
 }
 
 list.forEach(function(o){
-var t = o.t, g = gapOf(state.prof, t);
+var t = o.t, g = gapOf(state.prof, t), soon = isSoon(t);
 var el = document.createElement('div'); el.className = 'route';
+var meta = '<div class="mono" style="font-size:12.5px;color:var(--mut)">учиться ' + esc(t.term) + '</div>';
+var title = '<h3>' + esc(t.name) + (soon ? ' <span class="soon">курс готовится</span>' : '') + '</h3>';
 var html = t.type === 'boost'
-? '<div class="top"><div><h3>'+esc(t.name)+'</h3>'+
-'<div class="mono" style="font-size:12.5px;color:var(--mut)">учиться '+esc(t.term)+'</div></div></div>'
-: '<div class="top"><div><h3>'+esc(t.name)+'</h3>'+
-'<div class="mono" style="font-size:12.5px;color:var(--mut)">учиться '+esc(t.term)+
-(t.ms!==null ? ' · балл ИИ '+String(t.ms).replace('.',',')+' при медиане '+String(MS_MEDIAN).replace('.',',') : '')+'</div></div>'+
-'<div class="fit">'+o.ft+'%<small>ваш опыт</small></div></div>'+
-((t.months || 0) >= 9 ? '<div class="why" style="color:var(--warn)">Самый длинный путь в списке: год учёбы и вход почти с нуля.</div>' : '')+
-'<div class="bar"><i style="width:'+o.f+'%"></i></div>';
+? '<div class="top"><div>' + title + meta + '</div></div>'
+: '<div class="top"><div>' + title + meta + '</div>' +
+'<div class="fit">' + o.ft + '%<small>ваш опыт</small></div></div>' +
+'<div class="bar"><i style="width:' + o.f + '%"></i></div>';
 
 if (t.type === 'boost'){
 var learnB = learnOf(t);
@@ -714,14 +876,15 @@ if (learn.length) html += '<div class="gap"><b>Чему научим:</b> ' + es
 }
 
 if (t.demandLabel) html += '<div class="why"><b style="color:var(--brand)">Спрос подтверждён:</b> ' + esc(t.demandLabel) + '</div>';
-else html += '<div class="why">Отдельных данных о росте спроса по этой профессии у нас нет — не выдумываем.</div>';
 html += '<div class="why">' + esc(t.why) + '</div>';
-html += '<div class="row"><button class="btn" data-t="'+t.id+'">Взять этот маршрут</button></div>';
+if (soon) html += '<div class="why">Курс ещё не открыт: покажем программу и запишем в лист ожидания. Начать можно уже сейчас — по бесплатным материалам из плана.</div>';
+html += '<div class="row"><button class="btn" data-t="' + t.id + '">' + (soon ? 'Смотреть программу' : 'Взять этот маршрут') + '</button></div>';
 el.innerHTML = html;
 box.appendChild(el);
 });
 
-$('ms-note').hidden = !list.some(function(o){ return o.t.ms !== null; });
+$('open-mat').hidden = state.path !== 'move';
+if (state.path === 'move') openMaterials();
 Array.prototype.forEach.call(box.querySelectorAll('button[data-t]'), function(b){
 b.onclick = function(){
 state.target = TARGETS.find(function(x){ return x.id === b.dataset.t; });
@@ -731,6 +894,8 @@ plan(); show('s5');
 }
 
 /* ---------- экран 5: план ---------- */
+/* Только наши курсы: дорога A (открыт) и два курса дороги Б (готовятся).
+   Материал недели — открытые источники под свободными лицензиями (LICENSES.md). */
 var LESSONS = {
 boost: [
 ['Контур без риска для данных','Что можно и чего нельзя загружать в модель. Обезличивание, российские модели, регламент для себя и команды.','Документация GigaChat и Yandex Cloud (CC BY 4.0)'],
@@ -740,60 +905,44 @@ boost: [
 ],
 impl: [
 ['Что вообще автоматизируют в малом бизнесе','Карта типовых процессов и где ИИ даёт быструю отдачу.','Microsoft Generative AI for Beginners — MIT'],
-['Первая автоматизация','Собираем одно решение под реальный запрос и считаем сэкономленные часы.','Microsoft AI Agents for Beginners — MIT'],
-['Безопасность и данные клиента','Обезличивание, российские модели, договор и ответственность.','Yandex Cloud docs — CC BY 4.0'],
+['Первая автоматизация','Собираем одно решение под реальный запрос и считаем сэкономленные часы.','Microsoft AI Agents for Beginners — MIT; MCP for Beginners — MIT'],
+['Безопасность и данные клиента','Обезличивание, российские модели, договор и ответственность.','Документация Yandex Cloud — CC BY 4.0'],
 ['Портфолио и первый клиент','Как показать результат в часах и деньгах. Вход в профессию — по портфолио, не по диплому.','—']
 ],
 ana: [
 ['Таблицы, которые вы уже умеете','Переносим ваш опыт отчётности на язык аналитика.','Microsoft Data Science for Beginners — MIT, русский перевод'],
-['SQL с нуля до выборок','Запросы, соединения, группировки на живых данных.','Интерактивный тренажёр по SQL, Stepik'],
-['Статистика без математики','Что значит «значимо» и как не наврать в выводах.','Основы статистики, Bioinformatics Institute, Stepik'],
-['Дашборд и защита выводов','Собираем визуализацию и учимся объяснять её людям.','Yandex DataLens docs — CC BY 4.0, на русском']
-],
-soc: [
-['Основы защиты информации','Триада, угрозы, управление рисками, нулевое доверие.','Microsoft Security-101 — CC0, полный русский перевод'],
-['Как читать события','Журналы, корреляция, что такое SIEM и зачем он нужен.','Microsoft SC-200 лабы — MIT'],
-['Реагирование на инцидент','Процесс от обнаружения до отчёта.','NIST SP 800-61 — public domain'],
-['Первые детекты','Пишем правила и проверяем их на смоделированных атаках.','Atomic Red Team — MIT; правила Sigma — Detection Rule License']
-],
-comp: [
-['Карта нормативки','ФЗ-115, ФЗ-152, ФЗ-273 — что регулирует что.','Тексты законов РФ — не охраняются авторским правом'],
-['Оценка рисков','Как строится матрица рисков и кто за что отвечает.','NIST SP 800-53 и NIST RMF — public domain'],
-['Контрольные процедуры','Как устроен внутренний контроль и его документирование.','Microsoft Security-101, модули по рискам — CC0'],
-['ИИ внутри комплаенса','Где ИИ помогает, а где под запретом.','OWASP Top 10 for LLM — только по ссылке, CC BY-SA']
-],
-proc: [
-['Закупочный цикл','От потребности до исполнения контракта.','Тексты 44-ФЗ и 223-ФЗ — не охраняются'],
-['Оценка поставщика и риски','Как считать и чем обосновывать решение.','NIST — public domain'],
-['Переговоры о цене','Подготовка, аргументы, фиксация договорённостей.','—'],
-['ИИ в закупках','Анализ предложений и подготовка документов с ИИ.','Microsoft Generative AI for Beginners — MIT']
-],
-hr: [
-['Подбор и отбор','Воронка найма, критерии, ошибки оценки.','Saylor BUS301 Human Resource Management — CC BY 3.0'],
-['Персданные кандидатов','ФЗ-152 в работе рекрутера.','Текст ФЗ-152 — не охраняется'],
-['ИИ в подборе','Промпты под воронку: вакансия, скрининг, письма кандидатам.','Prompt Engineering Guide — MIT, русская версия'],
-['Аналитика найма','Считаем воронку и объясняем цифры руководителю.','Microsoft Data Science for Beginners — MIT']
-],
-med: [
-['Что такое медиация','Процедура, рамки, границы полномочий.','Текст ФЗ-193 «О процедуре медиации» — не охраняется'],
-['Позиции и интересы','Разбор конфликта по слоям.','—'],
-['Ведение процедуры','Сессия от открытия до соглашения.','—'],
-['Документы и ответственность','Соглашение, его сила и ваши риски.','Тексты законов РФ']
+['SQL с нуля до выборок','Запросы, соединения, группировки на живых данных.','Data Science for Beginners, раздел о реляционных базах — MIT'],
+['Статистика без математики','Что значит «значимо» и как не наврать в выводах.','Data Science for Beginners, раздел о статистике — MIT'],
+['Дашборд и защита выводов','Собираем визуализацию и учимся объяснять её людям.','Документация Yandex DataLens в Yandex Cloud docs — CC BY 4.0, на русском']
 ]
 };
 
 function plan(){
-var t = state.target;
-$('plan-title').textContent = 'План: ' + t.name;
+var t = state.target, soon = isSoon(t);
+var c = CATALOG[t.course] || {};
+$('plan-title').textContent = (soon ? 'Программа: ' : 'План: ') + t.name;
+$('plan-sub').textContent = soon
+? 'Так будет устроен курс. Он ещё готовится — начать можно сами по открытым материалам, указанным у каждой недели.'
+: 'Первые четыре недели. Материал — открытые источники под свободными лицензиями.';
 var box = $('plan'); box.innerHTML = '';
 var weeks = LESSONS[t.id] || LESSONS.boost;
 weeks.forEach(function(w, i){
 var d = document.createElement('div'); d.className = 'week';
-d.innerHTML = '<div class="n">нед.<br>'+(i+1)+'</div><div><h3>'+esc(w[0])+'</h3>'+
+d.innerHTML = '<div class="n">' + (soon ? 'шаг' : 'нед.') + '<br>'+(i+1)+'</div><div><h3>'+esc(w[0])+'</h3>'+
 '<p>'+esc(w[1])+'</p>'+
 (w[2] && w[2] !== '—' ? '<p class="src mut">Материал: '+esc(w[2])+'</p>' : '')+'</div>';
 box.appendChild(d);
 });
+$('offer-buy').hidden = soon;
+$('offer-wait').hidden = !soon;
+if (soon){
+$('wait-title').textContent = 'Курс «' + (c.title || t.name) + '» готовится';
+$('wait-text').textContent = 'Цены и даты старта пока нет — не выдумываем. Оставьте контакт: запишем в лист ожидания и напишем, когда откроется набор. ' +
+'А пока бесплатно доступны четыре базовых занятия дороги A — они пригодятся и на новом месте.';
+$('send').textContent = 'Записаться в лист ожидания';
+} else {
+$('send').textContent = 'Прислать план и открыть первую неделю';
+}
 }
 
 /* ---------- отправка контакта ---------- */
@@ -806,13 +955,16 @@ contact: v,
 consent: true,
 consentAt: new Date().toISOString(),
 policyVersion: '2026-09-12',
-prof: state.prof ? state.prof.id : null,
-profName: state.prof ? state.prof.name : (state.missing || null),
-missing: state.prof ? false : true,
+prof: state.prof && !state.prof.own ? state.prof.id : null,
+profName: state.prof ? state.prof.name : null,
+profGroup: state.prof ? state.prof.group : null,
+missing: !!(state.prof && state.prof.own),
 score: state.score,
 path: state.path,
 target: state.target ? state.target.id : null,
 targetName: state.target ? state.target.name : null,
+course: state.target ? state.target.course : null,
+waitlist: !!(state.target && isSoon(state.target)),
 ts: new Date().toISOString()
 };
 try { localStorage.setItem('razvilka_lead', JSON.stringify(payload)); } catch(e){}
@@ -869,7 +1021,9 @@ return '<p style="margin:0 0 8px"><b>План готов, но отправит�
 /* ---------- шеринг ---------- */
 $('share').onclick = function(){
 var txt = state.prof
-? 'Моя профессия — ' + state.prof.name + '. По прогнозу WEF она сокращается на ' + state.prof.drop + '% к 2030 году. Посмотрел маршруты в «Учи ИИ».'
+? 'Моя профессия — ' + state.prof.name + '. ' + (state.prof.drop
+? 'По прогнозу WEF она сокращается на ' + state.prof.drop + '% к 2030 году. '
+: 'Пересечение с тем, что уже делает ИИ, — ' + state.score + ' из 100. ') + 'Посмотрел маршруты в «Учи ИИ».'
 : 'Проверил свою профессию в «Учи ИИ».';
 var url = location.href.split('#')[0];
 if (navigator.share){
