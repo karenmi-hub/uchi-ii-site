@@ -146,9 +146,11 @@ ul.tick li::before{content:'✓';position:absolute;left:0;color:var(--brand);fon
 <!-- Шапка и меню рисует assets/js/site.js (правится в одном месте для всех страниц) -->
 <div id="site-header"></div>
 
-<!-- ГЛАВНЫЙ ЭКРАН: многослойное ночное небо. Слои (небо, звёзды, луна, облака) рисует
-     assets/js/site.js, они идут за курсором и прокруткой; здесь — только текст. -->
-<section class="hero hero-split tg-hide" data-scene="hero" aria-labelledby="hero-title">
+<!-- ГЛАВНЫЙ ЭКРАН: «конвейер». Как кофейня показывает, как варится напиток, так и здесь видно,
+     как рабочая задача проходит пять шагов: профессия → задание → нейросеть → разбор → портфолио.
+     Станции подсвечиваются по очереди (initHeroBelt в site.js); по станции можно щёлкнуть,
+     на телефоне лента листается пальцем. Без JS и при «уменьшить движение» видны все шаги сразу. -->
+<section class="hero hero-belt tg-hide" data-scene="hero" aria-labelledby="hero-title">
   <!-- Градиентный фон с параллаксом: слои плывут с разной скоростью при прокрутке и за курсором (initParallax в site.js) -->
   <div class="hero-aurora" data-parallax aria-hidden="true">
     <i class="au au-sheet" data-depth="0.05"></i>
@@ -158,76 +160,49 @@ ul.tick li::before{content:'✓';position:absolute;left:0;color:var(--brand);fon
     <i class="au au-d" data-depth="-0.06" data-px></i>
   </div>
   <div class="pl-head">
-    <div class="container hero-grid">
-      <div class="hero-copy" data-depth="0" data-fade>
-        <a class="eyebrow" href="program.html#agent"><span class="eb-dot" aria-hidden="true"></span>Новое: программа «Агент за 6 недель» <span aria-hidden="true">→</span></a>
-        <h1 id="hero-title">Освойте нейросети <span class="accent">под свою профессию</span></h1>
-        <p class="lead">На русском и с разбором каждой работы: маршрут под вашу профессию, практика на DeepSeek, Qwen, Gemini и Claude и итог, который можно показать в портфолио.</p>
-        <!-- Пункты подсвечиваются вместе с шагами демо-окна справа (initHeroStory в site.js) -->
-        <ol class="hero-points" data-hero-points>
-          <li><b>1</b><span>Выбираете профессию — получаете маршрут</span></li>
-          <li><b>2</b><span>Делаете задание из своей работы в нейросети</span></li>
-          <li><b>3</b><span>Получаете разбор: что верно, что переписать</span></li>
-          <li><b>4</b><span>Замеряете результат и кладёте в портфолио</span></li>
-        </ol>
-        <div class="cta">
-          <a class="btn btn-glow" href="courses.html">Выбрать курс <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn ghost" href="#start">Проверить свою профессию</a>
-        </div>
-        <div class="hero-trust">
-          <span class="ai-logos"><img src="assets/img/ai/deepseek.svg" alt="" width="18" height="18"><img src="assets/img/ai/qwen.svg" alt="" width="18" height="18"><img src="assets/img/ai/gemini.svg" alt="" width="18" height="18"><img src="assets/img/ai/claude.svg" alt="" width="18" height="18"></span>
-          <span><b>От 990 ₽ · без автопродления</b><small>Оплата картой и СБП · возврат в любой момент</small></span>
-        </div>
+    <div class="container">
+      <a class="eyebrow" href="program.html#agent"><span class="eb-dot" aria-hidden="true"></span>Новое: программа «Агент за 6 недель» <span aria-hidden="true">→</span></a>
+      <h1 id="hero-title">Освойте нейросети <span class="accent">под свою профессию</span></h1>
+      <p class="lead">Ваша рабочая задача проходит пять шагов — и выходит готовым результатом в портфолио. На русском, с разбором каждой работы.</p>
+      <div class="cta">
+        <a class="btn btn-glow" href="courses.html">Выбрать курс <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#start">Проверить свою профессию</a>
       </div>
-      <!-- Демо-окно: как проходит обучение, по шагам — как кофейня показывает заваривание.
-           Шаги сменяются сами (initHeroStory в site.js), по шагу можно щёлкнуть.
-           Окно декоративное: тот же смысл для экранных дикторов — в списке слева. -->
-      <div class="hero-demo" data-depth="0.06" data-px aria-hidden="true">
-        <div class="hd-win hd-story" data-hero-story>
-          <div class="hd-rail">
-            <span class="hd-step on" data-go="0"><b>1</b><span>Маршрут</span><i></i></span>
-            <span class="hd-step" data-go="1"><b>2</b><span>Задание</span><i></i></span>
-            <span class="hd-step" data-go="2"><b>3</b><span>Разбор</span><i></i></span>
-            <span class="hd-step" data-go="3"><b>4</b><span>Итог</span><i></i></span>
-          </div>
-          <div class="hd-stage">
-            <div class="hd-scene on" data-dur="5600">
-              <p class="hd-cap">Выбираете профессию — получаете маршрут</p>
-              <div class="hd-field"><span>Кем вы работаете?</span><b data-type data-speed="70">Бухгалтер</b></div>
-              <ol class="hd-route">
-                <li style="--d:1"><em>нед. 1</em>Данные без риска</li>
-                <li style="--d:2"><em>нед. 2</em>Десять запросов вашей недели</li>
-                <li style="--d:3"><em>нед. 3</em>Проверка за нейросетью</li>
-                <li style="--d:4"><em>нед. 4</em>Свой помощник и замер</li>
-              </ol>
-            </div>
-            <div class="hd-scene" data-dur="9000">
-              <p class="hd-cap">Задание из вашей работы — прямо в нейросети</p>
-              <div class="hd-tool"><span class="hd-tab on"><img src="assets/img/ai/deepseek.svg" alt="" width="16" height="16">DeepSeek</span><span class="hd-file">график_отпусков.xlsx · без фамилий ✓</span></div>
-              <div class="hd-msg me" data-type>Сравни два варианта графика отпусков. Условие: на месте всегда не меньше 4 человек.</div>
-              <div class="hd-msg ai" data-type data-wait="700">Лучше вариант 2 — в нём на месте всегда 4–5 человек.
-В варианте 1 с 12 по 16 июля остаются трое.</div>
-            </div>
-            <div class="hd-scene" data-dur="7000">
-              <p class="hd-cap">Разбор вашей работы: что верно, что переписать</p>
-              <div class="hd-review">
-                <div class="hd-rv ok" style="--d:1"><b>✓ Верно</b>Условие задано числом — нейросеть проверила каждый день.</div>
-                <div class="hd-rv fix" style="--d:2"><b>✎ Переписать</b>Попросите показать проверку таблицей — ошибку будет видно сразу.</div>
-                <div class="hd-rv ex" style="--d:3">«…и покажи по неделям, сколько человек на месте»</div>
-              </div>
-            </div>
-            <div class="hd-scene" data-dur="6000">
-              <p class="hd-cap">Итог: замер «было — стало» в портфолио</p>
-              <div class="hd-result">
-                <div class="hd-bar" style="--d:1"><span>Было</span><i style="--w:100%"></i><b>40 мин</b></div>
-                <div class="hd-bar now" style="--d:2"><span>Стало</span><i style="--w:30%"></i><b>12 мин</b></div>
-                <div class="hd-done" style="--d:3"><b>✓</b>Итоговая работа принята<small>пример замера</small></div>
-                <div class="hd-port" style="--d:4"><i></i><span><b>Портфолио</b>Помощник «Проверка графика отпусков»</span><em>+1 работа</em></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <span class="hd-chip c2">≈ <b>час в неделю</b></span>
+      <div class="hero-trust">
+        <span class="ai-logos"><img src="assets/img/ai/deepseek.svg" alt="" width="18" height="18"><img src="assets/img/ai/qwen.svg" alt="" width="18" height="18"><img src="assets/img/ai/gemini.svg" alt="" width="18" height="18"><img src="assets/img/ai/claude.svg" alt="" width="18" height="18"></span>
+        <span><b>От 990 ₽ · без автопродления</b><small>Оплата картой и СБП · возврат в любой момент</small></span>
+      </div>
+
+      <div class="hb-belt" data-hero-belt>
+        <div class="hb-track" aria-hidden="true"><i class="hb-fill"></i><span class="hb-token"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="hb-tok" d="M7 7h10v13H7z M9 7V5h6v2"/></svg></span></div>
+        <ol class="hb-st" aria-label="Как проходит обучение: пять шагов">
+          <li class="hb-s">
+            <button type="button" class="hb-ic" aria-label="Шаг 1: профессия"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></button>
+            <b>Профессия</b><small>получаете маршрут</small>
+            <div class="hb-pop"><div class="hb-fld"><small>Кем вы работаете?</small>Бухгалтер</div><div class="hb-wk" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p>4 недели под вашу работу</p></div>
+          </li>
+          <li class="hb-s">
+            <button type="button" class="hb-ic" aria-label="Шаг 2: задание"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></button>
+            <b>Задание</b><small>из вашей недели</small>
+            <div class="hb-pop"><div class="hb-file"><i aria-hidden="true"></i>акт_сверки.xlsx</div><span class="hb-ok">✓ без ФИО и ИНН</span><p>«Сверь акт с выпиской»</p></div>
+          </li>
+          <li class="hb-s">
+            <button type="button" class="hb-ic" aria-label="Шаг 3: нейросеть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></button>
+            <b>Нейросеть</b><small>DeepSeek, Qwen, Gemini, Claude</small>
+            <div class="hb-pop"><div class="hb-logos" aria-hidden="true"><img class="hb-lg" src="assets/img/ai/deepseek.svg" alt="" width="18" height="18"><img src="assets/img/ai/qwen.svg" alt="" width="18" height="18"><img src="assets/img/ai/gemini.svg" alt="" width="18" height="18"><img src="assets/img/ai/claude.svg" alt="" width="18" height="18"></div><p>Нашла 2 расхождения: сумма в строке 3 и дата в строке 5</p></div>
+          </li>
+          <li class="hb-s">
+            <button type="button" class="hb-ic" aria-label="Шаг 4: разбор"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l4.5 4.5L20 6"/></svg></button>
+            <b>Разбор</b><small>что верно, что переписать</small>
+            <div class="hb-pop"><div class="hb-rv g">✓ Обезличили до отправки</div><div class="hb-rv y">✎ Попросите вывести таблицей</div></div>
+          </li>
+          <li class="hb-s">
+            <button type="button" class="hb-ic" aria-label="Шаг 5: портфолио"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></button>
+            <b>Портфолио</b><small>замер «было — стало»</small>
+            <div class="hb-pop"><div class="hb-bars"><div><span>Было</span><i></i><b>40 мин</b></div><div class="now"><span>Стало</span><i></i><b>12 мин</b></div></div><span class="hb-plus">+1 работа · пример</span></div>
+          </li>
+        </ol>
+        <p class="hb-cap">Пример одного задания из курса «ИИ в вашей работе». Каждую неделю — новое, из вашей работы.</p>
       </div>
     </div>
   </div>

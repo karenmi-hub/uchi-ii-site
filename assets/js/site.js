@@ -828,80 +828,95 @@
     }).catch(function () {});
   }
 
-  /* Первый экран: демо-окно по шагам — маршрут → задание → разбор → итог.
-     Сцены сменяются сами, пункты списка слева подсвечиваются вместе с ними,
-     по шагу в окне можно щёлкнуть. Пока окно не на экране — стоит на паузе. */
-  function initHeroStory() {
-    var st = $('[data-hero-story]');
-    if (!st) return false;
-    var scenes = $$('.hd-scene', st), steps = $$('.hd-step', st), points = $$('[data-hero-points] li');
-    $$('[data-type]', st).forEach(function (el) { el.setAttribute('data-full', el.textContent); });
-    var cur = 0, gen = 0, timer = null, visible = true;
+  /* Первый экран: «конвейер». Станции загораются по очереди, жёлтый жетон едет по ленте,
+     на станции «Нейросеть» перебираются логотипы. Щелчок по станции — показать её
+     (лента постоит 8 с и поедет дальше). На телефоне лента листается пальцем:
+     после касания автоматика выключается, подсвечивается та станция, что по центру.
+     Пока лента не на экране или вкладка скрыта — стоит на паузе. */
+  function initHeroBelt() {
+    var belt = $('[data-hero-belt]');
+    if (!belt) return;
+    var list = $('.hb-st', belt), st = $$('.hb-s', belt), track = $('.hb-track', belt), tok = $('.hb-tok', belt);
+    var logos = $$('.hb-logos img', belt), last = st.length - 1;
+    var ICONS = ['M7 7h10v13H7z M9 7V5h6v2', 'M6 3h9l4 4v14H6z M14 3v5h5',
+      'M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z', 'M4 12.5l4.5 4.5L20 6',
+      'M7 4h10v5a5 5 0 0 1-10 0z M12 14v6 M8 20h8'];
+    var cur = 0, timer = null, visible = true, touched = false, gen = 0, scrollT = null;
 
-    function type(el, g, done) {
-      var text = el.getAttribute('data-full') || '', speed = +el.getAttribute('data-speed') || 22, i = 0;
-      el.classList.add('typing');
-      (function tick() {
-        if (g !== gen) { el.classList.remove('typing'); return; }
-        el.textContent = text.slice(0, ++i);
-        if (i < text.length) setTimeout(tick, text.charAt(i - 1) === '\n' ? 280 : speed);
-        else { el.classList.remove('typing'); if (done) done(); }
-      })();
+    function carousel() { return list.scrollWidth > list.clientWidth + 4; }
+    function center(n) {
+      if (!carousel()) return;
+      var s = st[n];
+      list.scrollTo({ left: s.offsetLeft - (list.clientWidth - s.offsetWidth) / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
     }
-
-    function show(i, auto) {
-      var g = ++gen;
+    function go(n, move) {
+      cur = n;
+      st.forEach(function (s, i) { s.classList.toggle('hb-on', i === n); s.classList.toggle('hb-done', i < n); });
+      track.style.setProperty('--f', (n / last * 100) + '%');
+      if (tok) tok.setAttribute('d', ICONS[n] || ICONS[0]);
+      if (move !== false) center(n);
+    }
+    function cycleLogos(g) {
+      [1, 2, 3, 4].forEach(function (k) {
+        setTimeout(function () {
+          if (g !== gen || cur !== 2) return;
+          logos.forEach(function (img, i) { img.classList.toggle('hb-lg', i === k % logos.length); });
+        }, k * 480);
+      });
+    }
+    function schedule(delay) {
       clearTimeout(timer);
-      cur = i;
-      scenes.forEach(function (s, k) { s.classList.toggle('on', k === i); });
-      steps.forEach(function (s, k) { s.classList.toggle('on', k === i); s.classList.toggle('done', k < i); });
-      points.forEach(function (p, k) { p.classList.toggle('on', k === i); });
-      if (reduceMotion) return;
-      var sc = scenes[i], dur = +sc.getAttribute('data-dur') || 6000;
-      st.style.setProperty('--dur', dur + 'ms');
-      var typed = $$('[data-type]', sc);
-      typed.forEach(function (el) { el.textContent = ''; });
-      (function next(k) {
-        if (k >= typed.length || g !== gen) return;
-        setTimeout(function () { if (g === gen) type(typed[k], g, function () { next(k + 1); }); },
-          +typed[k].getAttribute('data-wait') || 350);
-      })(0);
-      if (auto !== false) timer = setTimeout(function () {
-        if (g !== gen) return;
-        if (visible && !doc.hidden) show((cur + 1) % scenes.length);
-        else timer = null;            // продолжим, когда окно снова станет видно
-      }, dur);
+      var g = ++gen;
+      if (cur === 2 && delay == null) cycleLogos(g);
+      timer = setTimeout(function () {
+        timer = null;
+        if (g !== gen || touched) return;
+        if (!visible || doc.hidden) return;          // продолжим, когда лента снова станет видна
+        go(cur === last ? 0 : cur + 1);
+        schedule();
+      }, delay != null ? delay : (cur === 2 ? 2600 : cur === last ? 3600 : 2200));
     }
+    function resume() { if (!timer && !touched && !reduceMotion && visible && !doc.hidden) schedule(); }
 
-    steps.forEach(function (s) {
-      s.addEventListener('click', function () { show(+s.getAttribute('data-go')); });
+    st.forEach(function (s, i) {
+      $('.hb-ic', s).addEventListener('click', function () {
+        go(i);
+        if (!reduceMotion && !touched) schedule(8000);
+      });
     });
 
-    if (reduceMotion) { show(0); return true; }   // без анимации: сцены переключаются только щелчком
-    st.classList.add('run');
-    function resume() { if (!timer && visible && !doc.hidden) show((cur + 1) % scenes.length); }
+    if (reduceMotion) {                               // без анимации: все шаги видны, щелчок подсвечивает
+      st.forEach(function (s) { s.classList.add('hb-done'); });
+      track.style.setProperty('--f', '100%');
+      return;
+    }
+    // Палец на ленте: дальше человек листает сам
+    ['touchstart', 'pointerdown', 'wheel'].forEach(function (ev) {
+      list.addEventListener(ev, function (e) {
+        if (!carousel() || (ev === 'pointerdown' && e.pointerType === 'mouse')) return;
+        touched = true; clearTimeout(timer); timer = null; gen++;
+      }, { passive: true });
+    });
+    list.addEventListener('scroll', function () {
+      if (!touched) return;
+      clearTimeout(scrollT);
+      scrollT = setTimeout(function () {
+        var mid = list.scrollLeft + list.clientWidth / 2, best = 0, d = Infinity;
+        st.forEach(function (s, i) {
+          var dd = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid);
+          if (dd < d) { d = dd; best = i; }
+        });
+        if (best !== cur) go(best, false);
+      }, 90);
+    }, { passive: true });
+
+    belt.classList.add('run');
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; resume(); }).observe(st);
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; resume(); }).observe(belt);
     }
     doc.addEventListener('visibilitychange', resume);
-    show(0);
-    return true;
-  }
-
-  /* Старое демо-окно чата (если на странице нет пошагового): печатает ответ по кругу */
-  function initHeroDemo() {
-    if (initHeroStory()) return;
-    var el = $('.hd-type');
-    if (!el) return;
-    var text = el.getAttribute('data-text') || '';
-    if (reduceMotion) { el.textContent = text; return; }
-    var i = 0;
-    (function tick() {
-      i++;
-      el.textContent = text.slice(0, i);
-      if (i < text.length) setTimeout(tick, text.charAt(i - 1) === '\n' ? 260 : 22);
-      else setTimeout(function () { i = 0; tick(); }, 4200);
-    })();
+    go(0, false);
+    schedule();
   }
 
   /* История «Две дороги»: переключатель показывает одну дорогу за раз */
@@ -964,7 +979,7 @@
   doodles();
   initScenes();
   initAiCourses();
-  initHeroDemo();
+  initHeroBelt();
   initSources();
   initHeader();
   initTheme();
